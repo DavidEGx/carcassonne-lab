@@ -363,7 +363,7 @@ describe("catalog API", () => {
         '<meta name="twitter:card" content="summary_large_image" />',
       );
       expect(tournamentsResponse.body).toContain(
-        '<meta property="og:image" content="https://www.carcassonnelab.com/images/carcassonne-lab-preview-v2.jpg" />',
+        '<meta property="og:image" content="https://www.carcassonnelab.com/images/carcassonne-lab-preview-v3.jpg" />',
       );
       expect(tournamentsResponse.body).toContain(
         '<link rel="canonical" href="https://www.carcassonnelab.com/tournaments/" />',
@@ -375,7 +375,7 @@ describe("catalog API", () => {
         '<meta property="og:image:height" content="630" />',
       );
       expect(tournamentsResponse.body).toContain(
-        '<meta name="twitter:image:alt" content="Carcassonne Lab logo beside an analyzed landscape tile layout" />',
+        '<meta name="twitter:image:alt" content="Carcassonne Lab logo beside an illustrated landscape of tiles" />',
       );
       expect(tournamentsResponse.body).toContain(
         'href="/tournaments/carcassonne-spain-league/"',

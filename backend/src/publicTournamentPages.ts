@@ -20,7 +20,7 @@ export type StageEntry = {
 };
 
 const PUBLIC_SITE_ORIGIN = "https://www.carcassonnelab.com";
-const PUBLIC_SOCIAL_IMAGE_URL = `${PUBLIC_SITE_ORIGIN}/images/carcassonne-lab-preview-v2.jpg`;
+const PUBLIC_SOCIAL_IMAGE_URL = `${PUBLIC_SITE_ORIGIN}/images/carcassonne-lab-preview-v3.jpg`;
 
 const dateFormatter = new Intl.DateTimeFormat("en", {
   day: "numeric",
@@ -389,14 +389,14 @@ function renderPublicTournamentPage(page: PublicTournamentPage) {
     <meta property="og:url" content="${escapeAttribute(canonicalUrl)}" />
     <meta property="og:image" content="${PUBLIC_SOCIAL_IMAGE_URL}" />
     <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:alt" content="Carcassonne Lab logo beside an analyzed landscape tile layout" />
+    <meta property="og:image:alt" content="Carcassonne Lab logo beside an illustrated landscape of tiles" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeAttribute(page.title)}" />
     <meta name="twitter:description" content="${escapeAttribute(page.description)}" />
     <meta name="twitter:image" content="${PUBLIC_SOCIAL_IMAGE_URL}" />
-    <meta name="twitter:image:alt" content="Carcassonne Lab logo beside an analyzed landscape tile layout" />
+    <meta name="twitter:image:alt" content="Carcassonne Lab logo beside an illustrated landscape of tiles" />
     <link rel="icon" type="image/png" href="/icons/favicon-32.png" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="stylesheet" href="/public-pages.css" />

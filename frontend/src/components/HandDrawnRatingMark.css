@@ -1,0 +1,44 @@
+.hand-drawn-rating-mark {
+  color: var(--move-rating-color);
+  display: block;
+}
+
+.hand-drawn-rating-mark svg {
+  display: block;
+  height: 100%;
+  overflow: visible;
+  width: 100%;
+}
+
+.hand-drawn-rating-mark path {
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hand-drawn-rating-outline {
+  stroke-width: 7;
+}
+
+.hand-drawn-rating-outline-secondary {
+  opacity: 0.68;
+  stroke-width: 2.7;
+}
+
+.hand-drawn-rating-symbol {
+  stroke-width: 8;
+}
+
+.hand-drawn-rating-cross {
+  stroke-width: 9.5;
+}
+
+.hand-drawn-rating-cross-secondary {
+  opacity: 0.58;
+  stroke-width: 3.2;
+}
+
+.hand-drawn-rating-dot {
+  stroke-width: 10;
+}

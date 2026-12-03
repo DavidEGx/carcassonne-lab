@@ -1,0 +1,170 @@
+.score-graph {
+  --score-difference-color: #7749b8;
+
+  min-width: 0;
+  width: 100%;
+  pointer-events: auto;
+}
+
+.score-graph-heading {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  padding: 2px 8px 6px;
+}
+
+.score-graph-toggles {
+  padding: 6px 8px 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+}
+
+.score-graph-score-toggle {
+  align-items: center;
+  color: var(--muted-text);
+  cursor: pointer;
+  display: inline-flex;
+  gap: 5px;
+  font-size: 0.7rem;
+  min-height: 28px;
+}
+
+.score-graph-score-toggle input {
+  accent-color: var(--main-button-color);
+  cursor: pointer;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.score-graph-score-toggle:has(input:checked) {
+  color: var(--main-text-color);
+}
+
+.score-graph-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  color: var(--main-text-color);
+  font-size: 0.7rem;
+}
+
+.score-graph-player {
+  align-items: center;
+  display: inline-flex;
+  gap: 5px;
+  min-width: 0;
+}
+
+.score-graph-player > span {
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.score-graph-player i {
+  background: var(--score-line-color);
+  border: 1px solid var(--strong-border);
+  border-radius: 50%;
+  height: 8px;
+  width: 8px;
+}
+
+.score-graph svg {
+  cursor: pointer;
+  display: block;
+  height: 180px;
+  overflow: visible;
+  width: 100%;
+  touch-action: none;
+  user-select: none;
+}
+
+.score-graph svg:focus,
+.score-graph svg:focus-visible {
+  outline: none;
+}
+
+.score-graph text {
+  fill: var(--muted-text);
+  font-size: 10px;
+}
+
+.score-graph-grid {
+  stroke: var(--border-color);
+  vector-effect: non-scaling-stroke;
+}
+
+.score-graph-cursor {
+  stroke: var(--muted-text);
+  stroke-dasharray: 3 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.score-graph-line {
+  fill: none;
+  stroke: var(--score-line-color);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.score-graph-line.is-dashed {
+  stroke: color-mix(in srgb, var(--score-line-color) 85%, white);
+  stroke-dasharray: 6 3;
+}
+
+.score-graph-dot {
+  fill: var(--score-line-color);
+  stroke: var(--panel-bg);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.score-graph-dot.is-dashed {
+  fill: color-mix(in srgb, var(--score-line-color) 85%, white);
+}
+
+.score-graph-empty {
+  color: var(--muted-text);
+  display: block;
+  font-size: 0.7rem;
+  text-align: center;
+}
+
+html[data-theme="dark"] .score-graph {
+  --score-difference-color: #bc97f0;
+}
+
+.score-graph-difference {
+  --score-line-color: var(--score-difference-color);
+
+  border-top: 1px solid var(--border-color);
+  margin-top: 4px;
+  padding-top: 6px;
+}
+
+.score-graph-difference-heading {
+  color: var(--muted-text);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 18px;
+  padding: 0 8px 2px;
+  font-size: 0.7rem;
+}
+
+.score-graph svg.score-graph-difference-chart {
+  height: 112px;
+}
+
+.score-graph-zero {
+  stroke: var(--muted-text);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}

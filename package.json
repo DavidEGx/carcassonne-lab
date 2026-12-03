@@ -1,0 +1,66 @@
+{
+  "name": "carcassonne-lab",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "workspaces": [
+    "backend",
+    "frontend",
+    "shared"
+  ],
+  "scripts": {
+    "dev:backend": "npm run dev -w backend",
+    "dev:frontend": "npm run dev -w frontend --",
+    "dev": "bash scripts/dev.sh",
+    "build": "npm run build -w shared && npm run build -w backend && npm run build -w frontend",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "lint": "npm run lint -w shared && npm run lint -w backend && npm run lint -w frontend",
+    "test": "npm run test -w backend && npm run test -w frontend",
+    "preview": "npm run preview -w frontend --",
+    "start:prod": "npm run start:prod -w backend",
+    "db:refresh-tournament-cache": "npm run db:refresh-tournament-cache -w backend",
+    "typecheck": "npm run typecheck --workspaces",
+    "prepare": "husky",
+    "db:demo": "npm run db:demo -w backend"
+  },
+  "description": "A workspace for building positions and reviewing Carcassonne games.",
+  "main": "index.js",
+  "overrides": {
+    "@types/node": "^24.19.2",
+    "@eslint/config-array": {
+      "minimatch": "^11.0.8"
+    },
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "^11.0.8"
+    },
+    "eslint": {
+      "minimatch": "^11.0.8"
+    },
+    "glob": "^14.0.2",
+    "minimatch": "^11.0.8"
+  },
+  "allowScripts": {
+    "better-sqlite3@13.0.3": true,
+    "esbuild@0.28.2": true
+  },
+  "devDependencies": {
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "husky": "^9.1.7",
+    "prettier": "^3.9.9"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DavidEGx/carcassonne-lab.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "GPL-3.0-only",
+  "bugs": {
+    "url": "https://github.com/DavidEGx/carcassonne-lab/issues"
+  },
+  "homepage": "https://github.com/DavidEGx/carcassonne-lab#readme"
+}

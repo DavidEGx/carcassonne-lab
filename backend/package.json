@@ -1,0 +1,38 @@
+{
+  "name": "@carcassonne-lab/backend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "rm -rf dist && node ../node_modules/@typescript/native/bin/tsc -p tsconfig.build.json && cp -R db/migrations dist/db/migrations",
+    "db:migrate": "node --import tsx db/migrate.ts",
+    "db:refresh-tournament-cache": "npm run db:migrate && node --import tsx db/refreshTournamentNavigationCache.ts",
+    "export:tournament-navigation": "node --import tsx scripts/export-tournament-navigation.ts",
+    "lint": "node ../node_modules/@typescript/native/bin/tsc --noEmit",
+    "test": "vitest run",
+    "typecheck": "node ../node_modules/@typescript/native/bin/tsc --noEmit",
+    "start": "node dist/src/server.js",
+    "start:prod": "npm run start",
+    "db:demo": "node --import tsx db/demoCatalog.ts"
+  },
+  "dependencies": {
+    "@carcassonne-lab/shared": "file:../shared",
+    "@fastify/compress": "^9.2.2",
+    "@fastify/cors": "^11.3.1",
+    "@fastify/static": "^10.1.6",
+    "better-sqlite3": "^13.0.3",
+    "fastify": "^5.12.7"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^24.19.2",
+    "tsx": "^4.23.15",
+    "vitest": "^5.0.5"
+  },
+  "description": "",
+  "main": "dist/src/server.js",
+  "keywords": [],
+  "author": "",
+  "license": "GPL-3.0-only"
+}

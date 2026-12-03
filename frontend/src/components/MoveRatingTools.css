@@ -1,0 +1,111 @@
+.move-rating-tools {
+  column-gap: 4px;
+  display: grid;
+  grid-template-columns: repeat(2, var(--move-rating-control-size));
+  pointer-events: auto;
+  row-gap: 8px;
+}
+
+.move-rating-tools .markup-section-label {
+  grid-column: 1 / -1;
+}
+
+.move-rating-tools.is-hidden {
+  display: none;
+}
+
+.move-rating-tool {
+  --move-rating-color: var(--muted-text);
+
+  align-items: center;
+  background: color-mix(in srgb, var(--elevated-bg) 42%, transparent);
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  color: var(--main-text-color);
+  display: flex;
+  flex-direction: column;
+  font-size: 0.6rem;
+  font-weight: 800;
+  gap: 2px;
+  height: var(--move-rating-control-size);
+  justify-content: center;
+  letter-spacing: 0.02em;
+  padding: 5px;
+  position: relative;
+  width: var(--move-rating-control-size);
+}
+
+.move-rating-tool[draggable="true"] {
+  cursor: grab;
+}
+
+.move-rating-tool[draggable="true"]:active {
+  cursor: grabbing;
+}
+
+.move-rating-tool kbd {
+  align-items: center;
+  background: color-mix(in srgb, var(--elevated-bg) 76%, transparent);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  color: var(--muted-text);
+  display: inline-flex;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.56rem;
+  font-weight: 800;
+  height: 15px;
+  justify-content: center;
+  line-height: 1;
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  width: 15px;
+}
+
+.move-rating-tool:hover,
+.move-rating-tool[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--move-rating-color) 13%, var(--panel-bg));
+  border-color: color-mix(in srgb, var(--move-rating-color) 68%, transparent);
+}
+
+.move-rating-tool[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px
+    color-mix(in srgb, var(--move-rating-color) 52%, transparent);
+}
+
+.move-rating-tool:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+.move-rating-tool-ring {
+  filter: drop-shadow(
+    1px 0 0 color-mix(in srgb, var(--move-rating-color) 38%, transparent)
+  );
+  height: clamp(31px, 2.7vw, 40px);
+  transform: rotate(-9deg) skew(-2deg, 1deg);
+  width: clamp(31px, 2.7vw, 40px);
+}
+
+.move-rating-terrible {
+  --move-rating-color: #d5423d;
+}
+
+.move-rating-bad {
+  --move-rating-color: #d9554d;
+}
+
+.move-rating-questionable {
+  --move-rating-color: #ad8217;
+}
+
+.move-rating-great {
+  --move-rating-color: #259554;
+}
+
+@media (max-width: 768px),
+  (max-width: 900px) and (orientation: portrait) and (pointer: coarse) {
+  .move-rating-tools {
+    display: none;
+  }
+}

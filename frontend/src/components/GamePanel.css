@@ -1,0 +1,88 @@
+.game_panel {
+  --board-corner-control-size: clamp(72px, 6vw, 96px);
+  --move-rating-control-size: calc(var(--board-corner-control-size) * 0.9);
+  --markup-panel-width: calc(2 * var(--move-rating-control-size) + 4px);
+
+  background: var(--main-bg-color);
+  flex: 1;
+  isolation: isolate;
+  min-width: 0;
+  position: relative;
+  text-align: center;
+  width: 100%;
+}
+
+.drawing-controls {
+  background: color-mix(in srgb, var(--panel-bg) 96%, transparent);
+  backdrop-filter: blur(15px) saturate(1.1);
+  border: 1px solid var(--strong-border);
+  border-radius: 14px;
+  box-shadow:
+    0 9px 24px var(--shadow-color),
+    0 1px 0 color-mix(in srgb, var(--elevated-bg) 76%, transparent) inset;
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  left: 16px;
+  padding: 9px;
+  position: absolute;
+  top: 16px;
+  z-index: 9;
+}
+
+.drawing-controls.is-hidden {
+  display: none;
+}
+
+.drawing-controls .drawing-controls-close {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: var(--muted-text);
+  display: inline-flex;
+  height: 24px;
+  justify-content: center;
+  padding: 0;
+  position: absolute;
+  right: 5px;
+  top: 4px;
+  width: 24px;
+}
+
+.drawing-controls .drawing-controls-close:hover {
+  background: color-mix(in srgb, var(--main-text-color) 9%, transparent);
+  color: var(--main-text-color);
+}
+
+.drawing-controls-close .material-symbols-outlined {
+  font-size: 18px;
+}
+
+.markup-section-label {
+  color: var(--muted-text);
+  font-family: "Manrope", sans-serif;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  margin: 1px 0 2px;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+@media (min-width: 769px) and (max-width: 1200px) and (orientation: landscape),
+  (min-width: 769px) and (max-width: 1200px) and (pointer: fine),
+  (min-width: 901px) and (max-width: 1200px) {
+  .drawing-controls {
+    left: 8px;
+    top: 8px;
+  }
+}
+
+@media (min-width: 1800px) {
+  .drawing-controls {
+    left: 22px;
+    top: 22px;
+  }
+}

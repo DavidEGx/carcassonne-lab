@@ -1,0 +1,65 @@
+.share-control {
+  position: relative;
+}
+
+.share-options,
+.share-feedback {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 100;
+  width: min(260px, calc(100vw - 24px));
+  box-sizing: border-box;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid var(--strong-border);
+  border-radius: 12px;
+  background: var(--panel-bg);
+  color: var(--main-text-color);
+  box-shadow: 0 6px 20px #0004;
+}
+
+.share-options button,
+.share-feedback button {
+  min-height: 44px;
+  padding: 8px 12px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: var(--elevated-bg);
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.share-options button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.share-feedback [role="status"] {
+  padding: 6px;
+  font-size: 0.85rem;
+}
+
+.share-control-mobile .share-options,
+.share-control-mobile .share-feedback {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 8px;
+}
+
+.share-options button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.share-options button svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}

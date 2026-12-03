@@ -1,0 +1,48 @@
+{
+  "name": "@carcassonne-lab/frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "generate:navigation": "npm --prefix ../backend run export:tournament-navigation",
+    "generate:tile-styles": "node scripts/generate-tile-styles.mjs",
+    "generate": "npm run generate:navigation && npm run generate:tile-styles",
+    "predev": "npm run generate",
+    "dev": "vite",
+    "prebuild": "npm run generate",
+    "build": "npm run typecheck && vite build",
+    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "pretest": "npm run generate",
+    "test": "vitest run",
+    "typecheck": "node ../node_modules/@typescript/native/bin/tsc --noEmit && node ../node_modules/@typescript/native/bin/tsc -p tsconfig.node.json --noEmit --composite false",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@ariakit/react": "^0.4.42",
+    "@carcassonne-lab/shared": "file:../shared",
+    "@panzoom/panzoom": "^4.6.2",
+    "html-to-image": "^1.11.13",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.4.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@typescript-eslint/eslint-plugin": "^8.71.2",
+    "@typescript-eslint/parser": "^8.71.2",
+    "@vitejs/plugin-react": "^6.1.2",
+    "eslint": "^10.12.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.7",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "vite": "^8.3.4",
+    "vitest": "^5.0.5"
+  },
+  "description": "This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.",
+  "main": "eslint.config.js",
+  "keywords": [],
+  "author": "",
+  "license": "GPL-3.0-only"
+}

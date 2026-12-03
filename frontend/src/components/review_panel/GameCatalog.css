@@ -1,0 +1,1498 @@
+.catalog-view {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  min-width: 0;
+}
+
+.catalog-header {
+  align-items: center;
+  display: flex;
+  gap: 0.75em;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 1rem;
+  padding-bottom: 0.9rem;
+}
+
+.catalog-eyebrow {
+  color: var(--important-text-color);
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  margin-bottom: 3px;
+  text-transform: uppercase;
+}
+
+.catalog-panel {
+  max-width: 100%;
+  min-height: 0;
+  min-width: 0;
+}
+
+.catalog-form button {
+  color: var(--main-text-color);
+}
+
+.catalog-form {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 1rem;
+}
+
+.catalog-field {
+  display: grid;
+  gap: 0.28rem;
+}
+
+.catalog-players-field {
+  grid-column: 1 / -1;
+}
+
+.catalog-field label {
+  color: var(--muted-text);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.catalog-elo-field,
+.catalog-advanced-filters,
+.catalog-form-actions {
+  grid-column: 1 / -1;
+}
+
+.catalog-advanced-filters {
+  border-bottom: 1px solid var(--border-color);
+  border-top: 1px solid var(--border-color);
+}
+
+.catalog-advanced-filters summary {
+  align-items: center;
+  color: var(--muted-text);
+  cursor: pointer;
+  display: flex;
+  font-size: 0.75rem;
+  font-weight: 700;
+  gap: 0.5rem;
+  list-style: none;
+  min-height: 42px;
+  padding: 0.2rem 0.1rem;
+}
+
+.catalog-advanced-filters summary::-webkit-details-marker {
+  display: none;
+}
+
+.catalog-advanced-filters summary::after {
+  content: "chevron_right";
+  font-family: "Material Symbols Outlined";
+  font-feature-settings: "liga";
+  font-size: 1.15rem;
+  font-weight: normal;
+  line-height: 1;
+  transform: rotate(90deg);
+  transition: transform 160ms ease;
+}
+
+.catalog-advanced-filters[open] summary::after {
+  transform: rotate(-90deg);
+}
+
+.catalog-advanced-label {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.catalog-advanced-label .material-symbols-outlined {
+  font-size: 1rem;
+}
+
+.catalog-filter-count {
+  background: color-mix(in srgb, var(--main-button-color) 14%, transparent);
+  border-radius: 999px;
+  color: var(--main-button-color);
+  font-size: 0.65rem;
+  margin-left: auto;
+  padding: 0.2rem 0.45rem;
+}
+
+.catalog-advanced-grid {
+  display: grid;
+  gap: 0.7rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 0.25rem 0 0.85rem;
+}
+
+.catalog-game-id-field {
+  grid-column: 1 / -1;
+}
+
+.catalog-elo-field {
+  background: var(--elevated-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  grid-template-columns: 1fr auto;
+  margin: 0;
+  padding: 0.75rem 0.85rem 0.55rem;
+}
+
+.catalog-elo-field legend {
+  color: var(--muted-text);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0;
+}
+
+.catalog-elo-field output {
+  color: var(--main-text-color);
+  font-family: "Manrope", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.catalog-dual-range {
+  height: 22px;
+  margin-top: 5px;
+  position: relative;
+  grid-column: 1 / -1;
+}
+
+.catalog-range-track {
+  background: var(--subtle-bg);
+  border-radius: 999px;
+  height: 5px;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 9px;
+}
+
+.catalog-range-track::after {
+  background: var(--main-button-color);
+  border-radius: inherit;
+  bottom: 0;
+  content: "";
+  left: var(--elo-range-start);
+  position: absolute;
+  right: calc(100% - var(--elo-range-end));
+  top: 0;
+}
+
+.catalog-dual-range input[type="range"] {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  height: 22px;
+  inset: 0;
+  margin: 0;
+  min-height: 0;
+  padding: 0;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+}
+
+.catalog-dual-range input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  background: var(--elevated-bg);
+  border: 3px solid var(--main-button-color);
+  border-radius: 50%;
+  box-shadow: 0 2px 7px var(--shadow-color);
+  cursor: grab;
+  height: 18px;
+  pointer-events: auto;
+  width: 18px;
+}
+
+.catalog-dual-range input[type="range"]::-moz-range-thumb {
+  background: var(--elevated-bg);
+  border: 3px solid var(--main-button-color);
+  border-radius: 50%;
+  box-shadow: 0 2px 7px var(--shadow-color);
+  cursor: grab;
+  height: 12px;
+  pointer-events: auto;
+  width: 12px;
+}
+
+.catalog-range-scale {
+  color: var(--muted-text);
+  display: flex;
+  font-size: 0.62rem;
+  grid-column: 1 / -1;
+  justify-content: space-between;
+}
+
+.catalog-field input,
+.catalog-field select {
+  background: var(--elevated-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  color: var(--main-text-color);
+  min-width: 0;
+  min-height: 40px;
+  padding: 0.45em 0.6em;
+}
+
+.catalog-field input::placeholder {
+  color: var(--muted-text);
+  opacity: 0.75;
+}
+
+.catalog-player-picker {
+  align-items: center;
+  background: var(--elevated-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  min-height: 40px;
+  padding: 0.3rem 0.4rem;
+}
+
+.catalog-field .catalog-player-picker input {
+  background: transparent;
+  border: 0;
+  flex: 1 1 11rem;
+  min-height: 30px;
+  outline: 0;
+  padding: 0.15rem 0.2rem;
+}
+
+.catalog-player-picker:focus-within {
+  border-color: var(--main-button-color);
+}
+
+.catalog-player-chip {
+  align-items: center;
+  background: color-mix(in srgb, var(--main-button-color) 14%, transparent);
+  border: 1px solid
+    color-mix(in srgb, var(--main-button-color) 35%, transparent);
+  border-radius: 999px;
+  color: var(--main-text-color);
+  display: inline-flex;
+  font-size: 0.72rem;
+  font-weight: 700;
+  gap: 0.15rem;
+  padding: 0.2rem 0.25rem 0.2rem 0.55rem;
+}
+
+.catalog-player-chip button {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  justify-content: center;
+  min-height: 1.25rem;
+  padding: 0;
+  width: 1.25rem;
+}
+
+.catalog-player-chip button:hover {
+  background: color-mix(in srgb, var(--main-button-color) 18%, transparent);
+}
+
+.catalog-player-chip .material-symbols-outlined {
+  font-size: 0.9rem;
+}
+
+.catalog-combobox-popover {
+  background: var(--elevated-bg);
+  border: 1px solid var(--strong-border);
+  border-radius: 4px;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.35);
+  color: var(--main-text-color);
+  max-height: 14rem;
+  overflow: auto;
+  padding: 0.2em;
+  z-index: 30;
+}
+
+.catalog-combobox-item {
+  border-radius: 3px;
+  cursor: pointer;
+  padding: 0.35em 0.45em;
+}
+
+.catalog-combobox-item[data-active-item],
+.catalog-combobox-item:hover {
+  background: var(--main-hover-color);
+  color: var(--secondary-bg-color);
+}
+
+.catalog-form-actions {
+  display: flex;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+  margin-top: 0.15rem;
+}
+
+.catalog-form-actions button {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.3em;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0.35em 1rem;
+}
+
+.catalog-form-actions .catalog-primary-button {
+  background: var(--main-button-color);
+  border-color: var(--main-button-color);
+  color: #fff;
+  font-weight: 700;
+  min-width: 138px;
+}
+
+.catalog-form-actions .catalog-primary-button:hover {
+  filter: brightness(1.08);
+}
+
+.catalog-form-actions .catalog-reset-button {
+  background: transparent;
+  border-color: transparent;
+  color: var(--muted-text);
+}
+
+.catalog-status {
+  color: var(--important-text-color);
+  font-size: 0.9rem;
+  margin: 0.65em 0;
+}
+
+.catalog-results-section {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.catalog-results-heading {
+  align-items: baseline;
+  display: flex;
+  justify-content: space-between;
+}
+
+.catalog-results-heading h2 {
+  color: var(--main-text-color);
+  font-family: "Manrope", sans-serif;
+  font-size: 0.88rem;
+  letter-spacing: 0;
+  margin: 0;
+  text-transform: none;
+}
+
+.catalog-results-heading > span {
+  color: var(--muted-text);
+  font-size: 0.7rem;
+}
+
+.catalog-error {
+  color: var(--main-hover-color);
+}
+
+.catalog-results {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.catalog-duel-groups {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.catalog-duel-group {
+  background: var(--elevated-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.65rem;
+}
+
+.catalog-duel-kicker {
+  align-items: center;
+  color: var(--muted-text);
+  display: flex;
+  font-size: 0.6rem;
+  font-weight: 800;
+  justify-content: space-between;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.catalog-duel-scoreboard {
+  gap: 0.45rem;
+}
+
+.catalog-duel-player {
+  padding: 0.5rem 0.6rem;
+}
+
+.catalog-duel-player .catalog-player-name-row strong {
+  font-size: 0.92rem;
+}
+
+.catalog-duel-wins {
+  align-items: baseline;
+  display: inline-flex;
+  flex: 0 0 auto;
+  font-family: "Manrope", sans-serif;
+  gap: 0.2rem;
+}
+
+.catalog-duel-wins > span {
+  font-size: 1.3rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.catalog-duel-wins small {
+  color: var(--muted-text);
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.58rem;
+  font-weight: 600;
+}
+
+.catalog-duel-player.is-winner .catalog-duel-wins > span {
+  color: var(--main-button-color);
+}
+
+.catalog-duel-games {
+  border-top: 1px solid var(--border-color);
+  display: grid;
+}
+
+.catalog-duel-game {
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  display: grid;
+  gap: 0.55rem;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  min-height: 42px;
+  padding: 0.35rem 0.1rem;
+}
+
+.catalog-duel-game:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.catalog-duel-game-number {
+  color: var(--muted-text);
+  font-size: 0.62rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.catalog-duel-game-score {
+  align-items: center;
+  display: inline-flex;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  gap: 0.25rem;
+  white-space: nowrap;
+}
+
+.catalog-duel-game-score > span {
+  color: var(--muted-text);
+}
+
+.catalog-duel-game-score .is-winner {
+  color: var(--main-button-color);
+}
+
+.catalog-duel-game-meta {
+  align-items: center;
+  color: var(--muted-text);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.6rem;
+  gap: 0.25rem 0.55rem;
+  min-width: 0;
+}
+
+.catalog-duel-review-button {
+  min-height: 30px;
+  padding: 0.25rem 0.5rem;
+}
+
+.catalog-result {
+  background: var(--elevated-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.8rem;
+}
+
+.catalog-result-context {
+  align-items: baseline;
+  color: var(--muted-text);
+  display: flex;
+  font-size: 0.68rem;
+  gap: 0.75rem;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.catalog-event-name {
+  color: var(--important-text-color);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.catalog-result-context time {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.catalog-matchup {
+  align-items: stretch;
+  display: flex;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.catalog-matchup.is-multiplayer {
+  flex-wrap: wrap;
+}
+
+.catalog-player-summary {
+  align-items: center;
+  background: var(--subtle-bg);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  display: flex;
+  flex: 1 1 0;
+  gap: 0.55rem;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 0.55rem 0.65rem;
+}
+
+.catalog-matchup.is-multiplayer .catalog-player-summary {
+  flex-basis: 145px;
+}
+
+.catalog-player-summary.is-winner {
+  border-color: color-mix(in srgb, var(--main-button-color) 52%, transparent);
+  background: color-mix(in srgb, var(--main-button-color) 9%, var(--subtle-bg));
+}
+
+.catalog-player-identity {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.catalog-player-name-row {
+  align-items: center;
+  display: flex;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.catalog-player-name-row strong {
+  font-family: "Manrope", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.catalog-winner-icon {
+  color: var(--important-text-color);
+  flex: 0 0 auto;
+  font-size: 0.85rem;
+}
+
+.catalog-player-elo {
+  color: var(--muted-text);
+  font-size: 0.65rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.catalog-player-score {
+  color: var(--main-text-color);
+  flex: 0 0 auto;
+  font-family: "Manrope", sans-serif;
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.catalog-player-summary.is-winner .catalog-player-score {
+  color: var(--main-button-color);
+}
+
+.catalog-versus {
+  align-self: center;
+  color: var(--muted-text);
+  flex: 0 0 auto;
+  font-size: 0.62rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.catalog-result-footer {
+  align-items: center;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  gap: 0.65rem;
+  justify-content: space-between;
+  padding-top: 0.65rem;
+}
+
+.catalog-game-facts {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.7rem;
+  min-width: 0;
+}
+
+.catalog-game-state,
+.catalog-bga-link,
+.catalog-external-link,
+.catalog-source-id {
+  align-items: center;
+  color: var(--muted-text);
+  display: inline-flex;
+  font-size: 0.67rem;
+  gap: 0.2rem;
+}
+
+.catalog-game-state.is-live {
+  color: var(--important-text-color);
+}
+
+.catalog-game-state .material-symbols-outlined,
+.catalog-bga-link .material-symbols-outlined,
+.catalog-external-link .material-symbols-outlined {
+  font-size: 0.8rem;
+}
+
+.catalog-bga-link,
+.catalog-external-link {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 2px;
+}
+
+.catalog-review-button {
+  align-items: center;
+  background: var(--main-button-color);
+  border: 1px solid var(--main-button-color);
+  border-radius: 6px;
+  border-color: var(--main-button-color);
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  flex: 0 0 auto;
+  font-size: 0.72rem;
+  font-weight: 800;
+  gap: 0.2rem;
+  min-height: 34px;
+  padding: 0.35rem 0.65rem;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.catalog-review-button:hover {
+  background: color-mix(in srgb, var(--main-button-color) 86%, #fff);
+  border-color: transparent;
+}
+
+.catalog-review-button .material-symbols-outlined {
+  font-size: 1rem;
+}
+
+.catalog-load-more {
+  display: grid;
+  justify-items: center;
+  padding: 0.8rem 0 0.2rem;
+}
+
+.catalog-load-more-button {
+  color: var(--main-text-color);
+  font-size: 0.75rem;
+  font-weight: 700;
+  min-height: 38px;
+  min-width: 150px;
+  padding: 0.35rem 0.8rem;
+}
+
+.catalog-browser {
+  container-type: inline-size;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.catalog-trail {
+  align-items: center;
+  color: var(--muted-text);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.68rem;
+  font-weight: 700;
+  gap: 0.12rem;
+  min-height: 28px;
+  overflow-wrap: anywhere;
+}
+
+.catalog-trail button {
+  background: transparent;
+  border: 0;
+  color: var(--muted-text);
+  min-height: 28px;
+  padding: 0.2rem 0.35rem;
+  text-align: left;
+}
+
+.catalog-trail button:first-child {
+  margin-left: -0.35rem;
+}
+
+.catalog-trail button:hover {
+  background: color-mix(in srgb, var(--main-button-color) 10%, transparent);
+  color: var(--main-text-color);
+}
+
+.catalog-trail > span[aria-current="page"] {
+  color: var(--main-text-color);
+  padding: 0.2rem 0.25rem;
+}
+
+.catalog-trail > span[aria-current="page"]:first-child {
+  padding-left: 0;
+}
+
+.catalog-trail .catalog-trail-separator {
+  color: var(--muted-text);
+  cursor: default;
+  font-size: 0.82rem;
+  opacity: 0.65;
+}
+
+.catalog-browser-intro {
+  align-items: center;
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--main-button-color) 11%, var(--elevated-bg)),
+    var(--elevated-bg) 68%
+  );
+  border: 1px solid
+    color-mix(in srgb, var(--main-button-color) 26%, var(--border-color));
+  border-radius: 12px;
+  box-shadow: 0 8px 22px
+    color-mix(in srgb, var(--shadow-color) 45%, transparent);
+  display: grid;
+  gap: 0.7rem;
+  grid-template-columns: auto minmax(0, 1fr);
+  overflow: hidden;
+  padding: 0.85rem;
+  position: relative;
+}
+
+.catalog-browser-intro::after {
+  background: color-mix(in srgb, var(--important-text-color) 15%, transparent);
+  border-radius: 50%;
+  content: "";
+  height: 90px;
+  pointer-events: none;
+  position: absolute;
+  right: -52px;
+  top: -58px;
+  width: 90px;
+}
+
+.catalog-browser-intro-icon,
+.catalog-card-icon,
+.catalog-structure-icon {
+  align-items: center;
+  background: color-mix(in srgb, var(--main-button-color) 15%, transparent);
+  border: 1px solid
+    color-mix(in srgb, var(--main-button-color) 28%, transparent);
+  border-radius: 10px;
+  color: var(--main-button-color);
+  display: inline-flex;
+  flex: 0 0 auto;
+  justify-content: center;
+}
+
+.catalog-browser-intro-icon {
+  font-size: 1.25rem;
+  height: 42px;
+  width: 42px;
+}
+
+.catalog-tournament-icon {
+  overflow: hidden;
+  padding: 0.15rem;
+}
+
+.catalog-browser-intro-icon.catalog-tournament-icon-container {
+  font-size: 1.8rem;
+  height: 50px;
+  width: 50px;
+}
+
+.catalog-browser-intro-icon.catalog-tournament-icon {
+  padding: 0;
+}
+
+.catalog-card-icon.catalog-tournament-icon-container {
+  font-size: 1.3rem;
+  height: 44px;
+  width: 44px;
+}
+
+.catalog-tournament-icon img {
+  display: block;
+  height: 100%;
+  object-fit: contain;
+  width: 100%;
+}
+
+.catalog-browser-intro-copy,
+.catalog-card-copy,
+.catalog-structure-copy {
+  display: grid;
+  min-width: 0;
+}
+
+.catalog-browser-intro-copy {
+  gap: 0.08rem;
+}
+
+.catalog-browser-intro-copy small,
+.catalog-card-copy > small {
+  color: var(--important-text-color);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.catalog-browser-intro-copy strong {
+  color: var(--main-text-color);
+  font-family: "Manrope", sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.25;
+}
+
+.catalog-browser-intro-copy > span,
+.catalog-card-copy > span:not(.catalog-edition-title) {
+  color: var(--muted-text);
+  font-size: 0.66rem;
+  line-height: 1.35;
+}
+
+.catalog-browser-intro-copy .catalog-tournament-link {
+  color: var(--main-button-color);
+  font-size: 0.64rem;
+  font-weight: 700;
+  margin-top: 0.15rem;
+  width: fit-content;
+}
+
+.catalog-browser-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  grid-column: 2;
+}
+
+.catalog-browser-stats > span,
+.catalog-latest-badge {
+  background: color-mix(in srgb, var(--main-button-color) 12%, transparent);
+  border: 1px solid
+    color-mix(in srgb, var(--main-button-color) 22%, transparent);
+  border-radius: 999px;
+  color: var(--main-button-color);
+  font-size: 0.56rem;
+  font-weight: 800;
+  padding: 0.18rem 0.4rem;
+  white-space: nowrap;
+}
+
+.catalog-card-grid {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.catalog-browser-card {
+  align-items: center;
+  background: var(--elevated-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-shadow: 0 3px 12px
+    color-mix(in srgb, var(--shadow-color) 26%, transparent);
+  display: grid;
+  gap: 0.7rem;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  min-height: 72px;
+  padding: 0.7rem 0.75rem;
+  text-align: left;
+  width: 100%;
+}
+
+.catalog-browser-card:hover {
+  background: color-mix(
+    in srgb,
+    var(--main-button-color) 7%,
+    var(--elevated-bg)
+  );
+  border-color: color-mix(
+    in srgb,
+    var(--main-button-color) 48%,
+    var(--border-color)
+  );
+  box-shadow: 0 7px 18px
+    color-mix(in srgb, var(--shadow-color) 42%, transparent);
+  transform: translateY(-1px);
+}
+
+.catalog-card-icon {
+  font-size: 1.08rem;
+  height: 38px;
+  width: 38px;
+}
+
+.catalog-card-copy {
+  gap: 0.1rem;
+}
+
+.catalog-card-copy strong {
+  color: var(--main-text-color);
+  font-family: "Manrope", sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.25;
+}
+
+.catalog-card-arrow {
+  color: var(--muted-text);
+  font-size: 1rem;
+  transition: transform 160ms ease;
+}
+
+.catalog-browser-card:hover .catalog-card-arrow {
+  color: var(--main-button-color);
+  transform: translateX(2px);
+}
+
+.catalog-submit-game {
+  border-top: 1px solid var(--border-color);
+  color: var(--muted-text);
+  font-size: 0.7rem;
+  margin: 0.25rem 0 0;
+  padding-top: 0.85rem;
+  text-align: center;
+}
+
+.catalog-submit-game a {
+  color: var(--main-button-color);
+  font-weight: 700;
+}
+
+.catalog-submit-game a:hover {
+  color: var(--main-text-color);
+}
+
+.catalog-edition-title {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.catalog-latest-badge {
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.catalog-structure-browser,
+.catalog-structure-tree {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.catalog-structure-card,
+.catalog-structure-group {
+  align-items: center;
+  border-radius: 9px;
+  display: grid;
+  gap: 0.65rem;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  min-height: 58px;
+  padding: 0.6rem 0.7rem;
+  text-align: left;
+  width: 100%;
+}
+
+.catalog-structure-card {
+  background: var(--elevated-bg);
+  border: 1px solid var(--border-color);
+}
+
+.catalog-structure-card:hover {
+  background: color-mix(
+    in srgb,
+    var(--main-button-color) 7%,
+    var(--elevated-bg)
+  );
+  border-color: color-mix(
+    in srgb,
+    var(--main-button-color) 44%,
+    var(--border-color)
+  );
+  transform: translateX(2px);
+}
+
+.catalog-structure-group {
+  background: color-mix(in srgb, var(--important-text-color) 7%, transparent);
+  border: 1px solid
+    color-mix(in srgb, var(--important-text-color) 22%, var(--border-color));
+}
+
+button.catalog-structure-group:hover {
+  background: color-mix(in srgb, var(--important-text-color) 11%, transparent);
+  border-color: color-mix(
+    in srgb,
+    var(--important-text-color) 42%,
+    var(--border-color)
+  );
+}
+
+.catalog-structure-icon {
+  border-radius: 8px;
+  font-size: 1rem;
+  height: 34px;
+  width: 34px;
+}
+
+.catalog-structure-group .catalog-structure-icon {
+  background: color-mix(in srgb, var(--important-text-color) 13%, transparent);
+  border-color: color-mix(
+    in srgb,
+    var(--important-text-color) 26%,
+    transparent
+  );
+  color: var(--important-text-color);
+}
+
+.catalog-structure-copy {
+  gap: 0.1rem;
+}
+
+.catalog-structure-copy strong {
+  color: var(--main-text-color);
+  font-family: "Manrope", sans-serif;
+  font-size: 0.76rem;
+  line-height: 1.2;
+}
+
+.catalog-structure-copy small {
+  color: var(--muted-text);
+  font-size: 0.6rem;
+}
+
+.catalog-structure-end {
+  align-items: center;
+  display: flex;
+  gap: 0.35rem;
+}
+
+.catalog-structure-end > .material-symbols-outlined {
+  color: var(--muted-text);
+  font-size: 0.95rem;
+}
+
+.catalog-structure-toggle {
+  transition: transform 160ms ease;
+}
+
+.catalog-structure-toggle.is-expanded {
+  transform: rotate(90deg);
+}
+
+.catalog-structure-card:hover
+  .catalog-structure-end
+  > .material-symbols-outlined {
+  color: var(--main-button-color);
+}
+
+.catalog-structure-children {
+  animation: catalog-structure-reveal 160ms ease-out;
+  border-left: 1px solid
+    color-mix(in srgb, var(--main-button-color) 28%, var(--border-color));
+  margin: 0.45rem 0 0.1rem 1.05rem;
+  padding-left: 0.65rem;
+}
+
+@keyframes catalog-structure-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catalog-structure-children {
+    animation: none;
+  }
+
+  .catalog-structure-toggle {
+    transition: none;
+  }
+}
+
+.catalog-game-count {
+  background: color-mix(in srgb, var(--main-button-color) 9%, var(--subtle-bg));
+  border-radius: 999px;
+  color: var(--muted-text);
+  font-size: 0.62rem !important;
+  font-weight: 700;
+  padding: 0.2rem 0.45rem;
+  white-space: nowrap;
+}
+
+.catalog-empty-state {
+  align-items: center;
+  background: var(--elevated-bg);
+  border: 1px dashed var(--strong-border);
+  border-radius: 10px;
+  color: var(--muted-text);
+  display: grid;
+  justify-items: center;
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+.catalog-empty-state > .material-symbols-outlined {
+  color: var(--main-button-color);
+  font-size: 1.7rem;
+  margin-bottom: 0.45rem;
+}
+
+.catalog-empty-state strong {
+  color: var(--main-text-color);
+  font-family: "Manrope", sans-serif;
+  font-size: 0.82rem;
+}
+
+.catalog-empty-state p {
+  font-size: 0.68rem;
+  margin: 0.2rem 0 0;
+}
+
+@container (min-width: 520px) {
+  .catalog-browser-intro {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .catalog-browser-stats {
+    align-self: center;
+    grid-column: 3;
+    justify-content: flex-end;
+  }
+}
+
+.bga-review-setup {
+  display: grid;
+  gap: 1rem;
+}
+
+.bga-review-intro {
+  margin: 0;
+}
+
+.bga-review-intro {
+  color: var(--main-text-color);
+}
+
+.bga-review-extension,
+.bga-review-backup-content {
+  display: grid;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.bga-review-extension h2 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.bga-review-extension p,
+.bga-review-backup-content p {
+  margin: 0;
+}
+
+.bga-review-install-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.bga-review-install {
+  align-items: center;
+  background: var(--elevated-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--main-text-color);
+  cursor: pointer;
+  display: flex;
+  flex: 1 1 11rem;
+  font: inherit;
+  font-weight: 700;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  text-decoration: none;
+}
+
+.bga-review-browser-icon {
+  fill: currentColor;
+  flex: 0 0 1.8rem;
+  height: 1.8rem;
+  opacity: 0.75;
+  width: 1.8rem;
+}
+
+.bga-review-install-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.bga-review-install small {
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.bga-review-install-chrome,
+.bga-review-install-chrome:hover {
+  background: var(--important-text-color);
+  color: var(--panel-bg);
+}
+
+.bga-review-install-firefox,
+.bga-review-install-firefox:hover {
+  background: var(--important-text-color);
+  color: var(--panel-bg);
+}
+
+.bga-review-install:hover {
+  filter: brightness(1.08);
+}
+
+.bga-review-install:focus-visible,
+.bga-review-backup summary:focus-visible {
+  outline: 2px solid var(--important-text-color);
+  outline-offset: 3px;
+}
+
+.bga-review-support {
+  color: var(--muted-text);
+  font-size: 0.75rem;
+}
+
+.bga-review-backup {
+  border-top: 1px solid var(--border-color);
+  min-width: 0;
+}
+
+.bga-review-backup summary {
+  cursor: pointer;
+  padding-block: 0.8rem;
+  font-weight: 700;
+}
+
+.bga-review-manual label {
+  display: block;
+  margin-block: 0.65rem 0.3rem;
+}
+
+.bga-review-manual textarea {
+  background: var(--elevated-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  box-sizing: border-box;
+  color: var(--main-text-color);
+  font-size: 0.75rem;
+  padding: 0.5rem;
+  resize: vertical;
+  width: 100%;
+}
+
+.catalog-view .bga-review-steps {
+  counter-reset: bga-step;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.catalog-view .bga-review-steps li {
+  align-items: start;
+  counter-increment: bga-step;
+  display: grid;
+  gap: 0.35rem 0.75rem;
+  grid-template-columns: 1.8rem minmax(0, 1fr);
+  text-align: left;
+}
+
+.catalog-view .bga-review-steps li::before {
+  align-items: center;
+  background: var(--important-text-color);
+  border-radius: 50%;
+  color: var(--panel-bg);
+  content: counter(bga-step);
+  display: flex;
+  font-size: 0.72rem;
+  font-weight: 800;
+  height: 1.55rem;
+  justify-content: center;
+  margin-top: 0.05rem;
+  width: 1.55rem;
+}
+
+.bga-review-step-content {
+  min-width: 0;
+}
+
+.bga-review-shortcut {
+  align-items: center;
+  background: var(--important-text-color);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--panel-bg);
+  cursor: grab;
+  display: flex;
+  font-weight: 800;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+  width: max-content;
+  padding: 0.55rem 0.8rem;
+  text-decoration: none;
+}
+
+.bga-review-shortcut:hover,
+.bga-review-shortcut:focus-visible {
+  color: var(--panel-bg);
+}
+
+.bga-review-shortcut:hover {
+  filter: brightness(1.08);
+}
+
+.bga-review-shortcut:active {
+  cursor: grabbing;
+}
+
+.bga-review-shortcut .material-symbols-outlined {
+  font-size: 1.1rem;
+}
+
+.bga-review-shortcut .material-symbols-outlined::before {
+  content: "bookmark_add";
+}
+
+@media (min-width: 769px) and (max-width: 1200px) and (orientation: landscape),
+  (min-width: 769px) and (max-width: 1200px) and (pointer: fine),
+  (min-width: 901px) and (max-width: 1200px) {
+  .bga-review-shortcut {
+    justify-content: center;
+    max-width: 100%;
+    padding-inline: 0.55rem;
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px),
+  (max-width: 900px) and (orientation: portrait) and (pointer: coarse) {
+  .catalog-panel {
+    max-width: 100%;
+  }
+
+  .catalog-form,
+  .catalog-advanced-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .catalog-form > *,
+  .catalog-elo-field,
+  .catalog-game-id-field,
+  .catalog-form-actions {
+    grid-column: 1;
+  }
+
+  .catalog-form-actions {
+    justify-content: stretch;
+  }
+
+  .catalog-form-actions .catalog-primary-button {
+    flex: 1;
+  }
+
+  .catalog-result-context {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .catalog-result-context time {
+    margin-left: 0;
+  }
+
+  .catalog-duel-game {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .catalog-duel-game-meta {
+    grid-column: 1 / 3;
+    grid-row: 2;
+  }
+
+  .catalog-duel-review-button {
+    grid-column: 3;
+    grid-row: 1 / 3;
+  }
+}
+
+@media (max-width: 390px) {
+  .catalog-player-summary {
+    padding: 0.5rem;
+  }
+
+  .catalog-result-footer {
+    align-items: stretch;
+  }
+
+  .catalog-review-button {
+    align-self: center;
+  }
+}

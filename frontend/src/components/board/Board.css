@@ -1,0 +1,1345 @@
+.board {
+  /* Base tile-border palette; dark mode brightens only the border layer. */
+  --black-tile-border-color: #343936;
+  --blue-tile-border-color: #236bb4;
+  --green-tile-border-color: #247942;
+  --red-tile-border-color: #bd403a;
+  --yellow-tile-border-color: #f3ce48;
+
+  background-color: var(--main-bg-color);
+  background-position: center;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  touch-action: none;
+  width: 100%;
+}
+
+.board .board-zoom-layer {
+  height: 600px;
+  position: relative;
+  width: 600px;
+}
+
+.board .board-rotation-layer {
+  height: 100%;
+  transform-origin: center;
+  transition: transform 180ms ease;
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board .board-rotation-layer {
+    transition: none;
+  }
+}
+
+.board .tile-container {
+  width: 60px;
+  height: 60px;
+  margin: 0;
+  position: absolute;
+}
+
+.board .tile-container.has-move-rating {
+  z-index: 5;
+}
+
+.board .meeple-layer {
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 10;
+}
+
+.board .meeple-layer .meeple-position-reference {
+  display: none;
+}
+
+.board .meeple-layer .meeple {
+  pointer-events: auto;
+}
+
+.is-dragging-move-rating .board .tile-container.can-rate-move {
+  outline: 2px dashed color-mix(in srgb, var(--main-button-color) 72%, #fff);
+  outline-offset: -3px;
+}
+
+.is-dragging-move-rating .board .tile-container.can-rate-move:hover {
+  outline-style: solid;
+  outline-width: 3px;
+  z-index: 6;
+}
+
+.board .tile {
+  image-rendering: auto;
+  width: 60px;
+  height: 60px;
+  margin: 0;
+}
+
+.board .tile-container > .tile {
+  height: 61px;
+  left: -0.5px;
+  position: absolute;
+  top: -0.5px;
+  width: 61px;
+}
+
+.board .tile.last-played::after {
+  /* Paint above the filtered artwork in ::before. */
+  content: "";
+  inset: 0;
+  outline: 4px solid var(--last-played-border-color);
+  outline-offset: -4px;
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+}
+
+html[data-theme="dark"] .board .tile.last-played::after {
+  filter: brightness(1.2);
+}
+
+.board .tile.placing {
+  outline: 3px solid var(--placing-player-color);
+  outline-offset: -3px;
+}
+
+.board .move-rating-ring {
+  --move-rating-color: var(--muted-text);
+
+  filter: drop-shadow(
+    1px 0 0 color-mix(in srgb, var(--move-rating-color) 42%, transparent)
+  );
+  height: 76px;
+  left: -8px;
+  pointer-events: none;
+  position: absolute;
+  top: -8px;
+  transform: rotate(-9deg) skew(-2deg, 1deg);
+  width: 76px;
+  z-index: 4;
+}
+
+.board .move-rating-ring--terrible {
+  --move-rating-color: #d5423d;
+}
+
+.board .move-rating-ring--bad {
+  --move-rating-color: #d9554d;
+}
+
+.board .move-rating-ring--questionable {
+  --move-rating-color: #ad8217;
+}
+
+.board .move-rating-ring--great {
+  --move-rating-color: #259554;
+}
+
+.board .tile-container.rotation_1 .move-rating-ring {
+  transform: rotate(-99deg) skew(-2deg, 1deg);
+}
+
+.board .tile-container.rotation_2 .move-rating-ring {
+  transform: rotate(-189deg) skew(-2deg, 1deg);
+}
+
+.board .tile-container.rotation_3 .move-rating-ring {
+  transform: rotate(-279deg) skew(-2deg, 1deg);
+}
+
+.board .tile-container.rotation_1 {
+  transform: rotate(90deg);
+}
+
+.board .tile-container.rotation_2 {
+  transform: rotate(180deg);
+}
+
+.board .tile-container.rotation_3 {
+  transform: rotate(270deg);
+}
+
+.board .tile-container.rotation_1 .meeple {
+  transform: rotate(calc(-90deg + var(--board-counter-rotation, 0deg)));
+}
+
+.board .tile-container.rotation_2 .meeple {
+  transform: rotate(calc(-180deg + var(--board-counter-rotation, 0deg)));
+}
+
+.board .tile-container.rotation_3 .meeple {
+  transform: rotate(calc(-270deg + var(--board-counter-rotation, 0deg)));
+}
+
+.board .tile.right {
+  box-shadow: var(--ok-color) 0px 0px 5px 2px;
+  z-index: 1;
+}
+
+.board .tile.wrong {
+  box-shadow: var(--error-color) 0px 0px 5px 3px;
+  z-index: 1;
+}
+
+.board .tile.wrong::after {
+  background: color-mix(in srgb, var(--error-color) 28%, transparent);
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.board .floating-tile {
+  left: 0;
+  opacity: 0.45;
+  outline: 3px solid var(--floating-tile-border-color);
+  outline-offset: -3px;
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  transform: translate3d(
+      var(--floating-tile-x, 0),
+      var(--floating-tile-y, 0),
+      0
+    )
+    translate(-50%, -50%) rotate(var(--floating-tile-rotation)) scale(1.15);
+  visibility: hidden;
+  will-change: transform;
+  z-index: 3;
+}
+
+.board .placeholder {
+  border: 1px solid color-mix(in srgb, var(--main-text-color) 7%, transparent);
+  box-sizing: border-box;
+  background-color: var(--placeholder-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  margin: 0;
+  text-align: center;
+}
+
+.board .placeholder.dead-space {
+  background-color: rgb(190 40 40 / 0.82);
+}
+
+.board .placeholder span {
+  display: inline-block;
+  opacity: 0.1;
+  font-size: xxx-large;
+  line-height: 1;
+  transition: transform 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board .placeholder span {
+    transition: none;
+  }
+}
+
+.board .tile-container .meeple {
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  transform: rotate(var(--board-counter-rotation, 0deg));
+  transition-duration: 180ms;
+  transition-property: transform, opacity;
+  transition-timing-function: ease;
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board .tile-container .meeple:not(.exiting) {
+    transition-duration: 0ms;
+  }
+}
+
+.board .tile-container .meeple.exiting {
+  opacity: 0;
+  transform: scale(5) rotate(30deg);
+  transition-duration: 300ms;
+  transition-timing-function: ease-in;
+}
+
+.board .tile-container .meeple.exiting.gone {
+  opacity: 0;
+  transform: scale(1) rotate(0deg);
+}
+
+/* Mazacote con camino */
+.tile.tile1 ~ .meeple1 {
+  top: 70%;
+  left: 33%;
+} /* Road */
+.tile.tile1 ~ .meeple2 {
+  top: 15%;
+  left: 33%;
+} /* City */
+.tile.tile1 ~ .meeple3 {
+  top: 70%;
+  left: 0%;
+} /* Farm */
+.tile.tile1 ~ .meeple4 {
+  top: 70%;
+  left: 66%;
+} /* Farm */
+.tile.tile2 ~ .meeple1 {
+  top: 70%;
+  left: 33%;
+}
+.tile.tile2 ~ .meeple2 {
+  top: 15%;
+  left: 33%;
+}
+.tile.tile2 ~ .meeple3 {
+  top: 70%;
+  left: 0%;
+}
+.tile.tile2 ~ .meeple4 {
+  top: 70%;
+  left: 66%;
+}
+.tile.tile3 ~ .meeple1 {
+  top: 70%;
+  left: 33%;
+}
+.tile.tile3 ~ .meeple2 {
+  top: 15%;
+  left: 33%;
+}
+.tile.tile3 ~ .meeple3 {
+  top: 70%;
+  left: 0%;
+}
+.tile.tile3 ~ .meeple4 {
+  top: 70%;
+  left: 66%;
+}
+
+/* Dorito */
+.tile.tile4 ~ .meeple1 {
+  top: 15%;
+  left: 5%;
+} /* City */
+.tile.tile4 ~ .meeple2 {
+  top: 55%;
+  left: 55%;
+} /* Field */
+.tile.tile5 ~ .meeple1 {
+  top: 15%;
+  left: 5%;
+}
+.tile.tile5 ~ .meeple2 {
+  top: 55%;
+  left: 55%;
+}
+.tile.tile6 ~ .meeple1 {
+  top: 15%;
+  left: 5%;
+}
+.tile.tile6 ~ .meeple2 {
+  top: 55%;
+  left: 55%;
+}
+.tile.tile7 ~ .meeple1 {
+  top: 15%;
+  left: 5%;
+}
+.tile.tile7 ~ .meeple2 {
+  top: 55%;
+  left: 55%;
+}
+.tile.tile8 ~ .meeple1 {
+  top: 15%;
+  left: 5%;
+}
+.tile.tile8 ~ .meeple2 {
+  top: 55%;
+  left: 55%;
+}
+
+/* Dorito con camino */
+.tile.tile9 ~ .meeple1 {
+  top: 45%;
+  left: 45%;
+} /* Road */
+.tile.tile9 ~ .meeple2 {
+  top: 5%;
+  left: 25%;
+} /* City */
+.tile.tile9 ~ .meeple3 {
+  top: 65%;
+  left: 15%;
+} /* Field */
+.tile.tile9 ~ .meeple4 {
+  top: 66%;
+  left: 66%;
+} /* Field */
+.tile.tile10 ~ .meeple1 {
+  top: 45%;
+  left: 45%;
+}
+.tile.tile10 ~ .meeple2 {
+  top: 5%;
+  left: 25%;
+}
+.tile.tile10 ~ .meeple3 {
+  top: 65%;
+  left: 15%;
+}
+.tile.tile10 ~ .meeple4 {
+  top: 66%;
+  left: 66%;
+}
+.tile.tile11 ~ .meeple1 {
+  top: 45%;
+  left: 45%;
+}
+.tile.tile11 ~ .meeple2 {
+  top: 5%;
+  left: 25%;
+}
+.tile.tile11 ~ .meeple3 {
+  top: 65%;
+  left: 15%;
+}
+.tile.tile11 ~ .meeple4 {
+  top: 66%;
+  left: 66%;
+}
+.tile.tile12 ~ .meeple1 {
+  top: 45%;
+  left: 45%;
+}
+.tile.tile12 ~ .meeple2 {
+  top: 5%;
+  left: 25%;
+}
+.tile.tile12 ~ .meeple3 {
+  top: 65%;
+  left: 15%;
+}
+.tile.tile12 ~ .meeple4 {
+  top: 66%;
+  left: 66%;
+}
+.tile.tile13 ~ .meeple1 {
+  top: 45%;
+  left: 45%;
+}
+.tile.tile13 ~ .meeple2 {
+  top: 5%;
+  left: 25%;
+}
+.tile.tile13 ~ .meeple3 {
+  top: 65%;
+  left: 15%;
+}
+.tile.tile13 ~ .meeple4 {
+  top: 66%;
+  left: 66%;
+}
+
+/* Tubo */
+.tile.tile14 ~ .meeple1 {
+  top: 30%;
+  left: 40%;
+} /* City */
+.tile.tile14 ~ .meeple2 {
+  top: -15%;
+  left: 33%;
+} /* Field */
+.tile.tile14 ~ .meeple3 {
+  top: 66%;
+  left: 33%;
+} /* Field */
+.tile.tile15 ~ .meeple1 {
+  top: 30%;
+  left: 40%;
+}
+.tile.tile15 ~ .meeple2 {
+  top: -15%;
+  left: 33%;
+}
+.tile.tile15 ~ .meeple3 {
+  top: 66%;
+  left: 33%;
+}
+.tile.tile16 ~ .meeple1 {
+  top: 30%;
+  left: 40%;
+}
+.tile.tile16 ~ .meeple2 {
+  top: -15%;
+  left: 33%;
+}
+.tile.tile16 ~ .meeple3 {
+  top: 66%;
+  left: 33%;
+}
+
+/* Divorcio */
+.tile.tile17 ~ .meeple1 {
+  top: -5%;
+  left: 33%;
+} /* City */
+.tile.tile17 ~ .meeple2 {
+  top: 33%;
+  left: 0%;
+} /* City */
+.tile.tile17 ~ .meeple3 {
+  top: 50%;
+  left: 50%;
+} /* Field */
+.tile.tile18 ~ .meeple1 {
+  top: -5%;
+  left: 33%;
+}
+.tile.tile18 ~ .meeple2 {
+  top: 33%;
+  left: 0%;
+}
+.tile.tile18 ~ .meeple3 {
+  top: 50%;
+  left: 50%;
+}
+
+/* Tuborcio */
+.tile.tile19 ~ .meeple1 {
+  top: -5%;
+  left: 30%;
+}
+.tile.tile19 ~ .meeple2 {
+  top: 75%;
+  left: 30%;
+}
+.tile.tile19 ~ .meeple3 {
+  top: 35%;
+  left: 30%;
+}
+.tile.tile20 ~ .meeple1 {
+  top: -5%;
+  left: 30%;
+}
+.tile.tile20 ~ .meeple2 {
+  top: 75%;
+  left: 30%;
+}
+.tile.tile20 ~ .meeple3 {
+  top: 35%;
+  left: 30%;
+}
+.tile.tile21 ~ .meeple1 {
+  top: -5%;
+  left: 30%;
+}
+.tile.tile21 ~ .meeple2 {
+  top: 75%;
+  left: 30%;
+}
+.tile.tile21 ~ .meeple3 {
+  top: 35%;
+  left: 30%;
+}
+
+/* Tapa */
+.tile.tile22 ~ .meeple1 {
+  top: -5%;
+  left: 30%;
+} /* City */
+.tile.tile22 ~ .meeple2 {
+  top: 50%;
+  left: 30%;
+} /* Field */
+.tile.tile23 ~ .meeple1 {
+  top: -5%;
+  left: 30%;
+}
+.tile.tile23 ~ .meeple2 {
+  top: 50%;
+  left: 30%;
+}
+.tile.tile24 ~ .meeple1 {
+  top: -5%;
+  left: 30%;
+}
+.tile.tile24 ~ .meeple2 {
+  top: 50%;
+  left: 30%;
+}
+.tile.tile25 ~ .meeple1 {
+  top: -5%;
+  left: 30%;
+}
+.tile.tile25 ~ .meeple2 {
+  top: 50%;
+  left: 30%;
+}
+.tile.tile26 ~ .meeple1 {
+  top: -5%;
+  left: 30%;
+}
+.tile.tile26 ~ .meeple2 {
+  top: 50%;
+  left: 30%;
+}
+
+/* Tapa izquierda */
+.tile.tile27 ~ .meeple1 {
+  top: 40%;
+  left: 33%;
+} /* Road */
+.tile.tile27 ~ .meeple2 {
+  top: 0%;
+  left: 33%;
+} /* City */
+.tile.tile27 ~ .meeple3 {
+  top: 60%;
+  left: 65%;
+} /* Field */
+.tile.tile27 ~ .meeple4 {
+  top: 60%;
+  left: 0%;
+} /* Field */
+.tile.tile28 ~ .meeple1 {
+  top: 40%;
+  left: 33%;
+}
+.tile.tile28 ~ .meeple2 {
+  top: 0%;
+  left: 33%;
+}
+.tile.tile28 ~ .meeple3 {
+  top: 60%;
+  left: 65%;
+}
+.tile.tile28 ~ .meeple4 {
+  top: 60%;
+  left: 0%;
+}
+.tile.tile29 ~ .meeple1 {
+  top: 40%;
+  left: 33%;
+}
+.tile.tile29 ~ .meeple2 {
+  top: 0%;
+  left: 33%;
+}
+.tile.tile29 ~ .meeple3 {
+  top: 50%;
+  left: 65%;
+}
+.tile.tile29 ~ .meeple4 {
+  top: 60%;
+  left: 0%;
+}
+
+/* Tapa derecha */
+.tile.tile30 ~ .meeple1 {
+  top: 40%;
+  left: 33%;
+} /* Road */
+.tile.tile30 ~ .meeple2 {
+  top: 0%;
+  left: 33%;
+} /* City */
+.tile.tile30 ~ .meeple3 {
+  top: 60%;
+  left: 0%;
+} /* Field */
+.tile.tile30 ~ .meeple4 {
+  top: 60%;
+  left: 65%;
+} /* Field */
+.tile.tile31 ~ .meeple1 {
+  top: 40%;
+  left: 33%;
+}
+.tile.tile31 ~ .meeple2 {
+  top: 0%;
+  left: 33%;
+}
+.tile.tile31 ~ .meeple3 {
+  top: 60%;
+  left: 0%;
+}
+.tile.tile31 ~ .meeple4 {
+  top: 60%;
+  left: 65%;
+}
+.tile.tile32 ~ .meeple1 {
+  top: 40%;
+  left: 33%;
+}
+.tile.tile32 ~ .meeple2 {
+  top: 0%;
+  left: 33%;
+}
+.tile.tile32 ~ .meeple3 {
+  top: 60%;
+  left: 0%;
+}
+.tile.tile32 ~ .meeple4 {
+  top: 60%;
+  left: 65%;
+}
+
+/* Tapa con cruce */
+.tile.tile33 ~ .meeple1 {
+  top: 32%;
+  left: -5%;
+}
+.tile.tile33 ~ .meeple2 {
+  top: 32%;
+  left: 70%;
+}
+.tile.tile33 ~ .meeple3 {
+  top: 70%;
+  left: 30%;
+}
+.tile.tile33 ~ .meeple4 {
+  top: -5%;
+  left: 30%;
+}
+.tile.tile33 ~ .meeple5 {
+  top: 5%;
+  left: 70%;
+} /* Field */
+.tile.tile33 ~ .meeple6 {
+  top: 70%;
+  left: -5%;
+} /* Field */
+.tile.tile33 ~ .meeple7 {
+  top: 70%;
+  left: 70%;
+} /* Field */
+.tile.tile34 ~ .meeple1 {
+  top: 32%;
+  left: -5%;
+}
+.tile.tile34 ~ .meeple2 {
+  top: 32%;
+  left: 70%;
+}
+.tile.tile34 ~ .meeple3 {
+  top: 70%;
+  left: 30%;
+}
+.tile.tile34 ~ .meeple4 {
+  top: -5%;
+  left: 30%;
+}
+.tile.tile34 ~ .meeple5 {
+  top: 5%;
+  left: 70%;
+} /* Field */
+.tile.tile34 ~ .meeple6 {
+  top: 70%;
+  left: -5%;
+} /* Field */
+.tile.tile34 ~ .meeple7 {
+  top: 70%;
+  left: 70%;
+} /* Field */
+.tile.tile35 ~ .meeple1 {
+  top: 32%;
+  left: -5%;
+}
+.tile.tile35 ~ .meeple2 {
+  top: 32%;
+  left: 70%;
+}
+.tile.tile35 ~ .meeple3 {
+  top: 70%;
+  left: 30%;
+}
+.tile.tile35 ~ .meeple4 {
+  top: -5%;
+  left: 30%;
+}
+.tile.tile35 ~ .meeple5 {
+  top: 5%;
+  left: 70%;
+} /* Field */
+.tile.tile35 ~ .meeple6 {
+  top: 70%;
+  left: -5%;
+} /* Field */
+.tile.tile35 ~ .meeple7 {
+  top: 70%;
+  left: 70%;
+} /* Field */
+
+/* Inicial */
+.tile.tile36 ~ .meeple1 {
+  top: 40%;
+  left: 33%;
+} /* Road */
+.tile.tile36 ~ .meeple2 {
+  top: -5%;
+  left: 33%;
+} /* City */
+.tile.tile36 ~ .meeple3 {
+  top: 15%;
+  left: 0%;
+} /* Field */
+.tile.tile36 ~ .meeple4 {
+  top: 65%;
+  left: 60%;
+} /* Field */
+.tile.tile38 ~ .meeple1 {
+  top: 40%;
+  left: 33%;
+} /* Road */
+.tile.tile37 ~ .meeple2 {
+  top: -5%;
+  left: 33%;
+} /* City */
+.tile.tile37 ~ .meeple3 {
+  top: 15%;
+  left: 0%;
+} /* Field */
+.tile.tile37 ~ .meeple4 {
+  top: 65%;
+  left: 60%;
+} /* Field */
+.tile.tile37 ~ .meeple1 {
+  top: 40%;
+  left: 33%;
+} /* Road */
+.tile.tile38 ~ .meeple2 {
+  top: -5%;
+  left: 33%;
+} /* City */
+.tile.tile38 ~ .meeple3 {
+  top: 15%;
+  left: 0%;
+} /* Field */
+.tile.tile38 ~ .meeple4 {
+  top: 65%;
+  left: 60%;
+} /* Field */
+.tile.tile39 ~ .meeple1 {
+  top: 40%;
+  left: 33%;
+} /* Road */
+.tile.tile39 ~ .meeple2 {
+  top: -5%;
+  left: 33%;
+} /* City */
+.tile.tile39 ~ .meeple3 {
+  top: 15%;
+  left: 0%;
+} /* Field */
+.tile.tile39 ~ .meeple4 {
+  top: 65%;
+  left: 60%;
+} /* Field */
+
+/* Recta */
+.tile.tile40 ~ .meeple1 {
+  top: 33%;
+  left: 33%;
+} /* Road */
+.tile.tile40 ~ .meeple3 {
+  top: 5%;
+  left: -5%;
+} /* Field */
+.tile.tile40 ~ .meeple4 {
+  top: 50%;
+  left: 70%;
+} /* Field */
+.tile.tile41 ~ .meeple1 {
+  top: 33%;
+  left: 33%;
+}
+.tile.tile41 ~ .meeple3 {
+  top: 5%;
+  left: -5%;
+}
+.tile.tile41 ~ .meeple4 {
+  top: 50%;
+  left: 70%;
+}
+.tile.tile42 ~ .meeple1 {
+  top: 33%;
+  left: 33%;
+}
+.tile.tile42 ~ .meeple3 {
+  top: 5%;
+  left: -5%;
+}
+.tile.tile42 ~ .meeple4 {
+  top: 50%;
+  left: 70%;
+}
+.tile.tile43 ~ .meeple1 {
+  top: 33%;
+  left: 33%;
+}
+.tile.tile43 ~ .meeple3 {
+  top: 5%;
+  left: -5%;
+}
+.tile.tile43 ~ .meeple4 {
+  top: 50%;
+  left: 70%;
+}
+.tile.tile44 ~ .meeple1 {
+  top: 33%;
+  left: 33%;
+}
+.tile.tile44 ~ .meeple3 {
+  top: 5%;
+  left: -5%;
+}
+.tile.tile44 ~ .meeple4 {
+  top: 50%;
+  left: 70%;
+}
+.tile.tile45 ~ .meeple1 {
+  top: 33%;
+  left: 33%;
+}
+.tile.tile45 ~ .meeple3 {
+  top: 5%;
+  left: -5%;
+}
+.tile.tile45 ~ .meeple4 {
+  top: 50%;
+  left: 70%;
+}
+.tile.tile46 ~ .meeple1 {
+  top: 33%;
+  left: 33%;
+}
+.tile.tile46 ~ .meeple3 {
+  top: 5%;
+  left: -5%;
+}
+.tile.tile46 ~ .meeple4 {
+  top: 50%;
+  left: 70%;
+}
+.tile.tile47 ~ .meeple1 {
+  top: 33%;
+  left: 33%;
+}
+.tile.tile47 ~ .meeple3 {
+  top: 5%;
+  left: -5%;
+}
+.tile.tile47 ~ .meeple4 {
+  top: 50%;
+  left: 70%;
+}
+
+/* Curva */
+.tile.tile48 ~ .meeple1 {
+  top: 32%;
+  left: 30%;
+} /* Road */
+.tile.tile48 ~ .meeple2 {
+  top: 10%;
+  left: 60%;
+} /* Field */
+.tile.tile48 ~ .meeple3 {
+  top: 60%;
+  left: 0%;
+} /* Field */
+.tile.tile49 ~ .meeple1 {
+  top: 32%;
+  left: 30%;
+}
+.tile.tile49 ~ .meeple2 {
+  top: 10%;
+  left: 60%;
+}
+.tile.tile49 ~ .meeple3 {
+  top: 60%;
+  left: 0%;
+}
+.tile.tile50 ~ .meeple1 {
+  top: 32%;
+  left: 30%;
+}
+.tile.tile50 ~ .meeple2 {
+  top: 10%;
+  left: 60%;
+}
+.tile.tile50 ~ .meeple3 {
+  top: 60%;
+  left: 0%;
+}
+.tile.tile51 ~ .meeple1 {
+  top: 32%;
+  left: 30%;
+}
+.tile.tile51 ~ .meeple2 {
+  top: 10%;
+  left: 60%;
+}
+.tile.tile51 ~ .meeple3 {
+  top: 60%;
+  left: 0%;
+}
+.tile.tile52 ~ .meeple1 {
+  top: 32%;
+  left: 30%;
+}
+.tile.tile52 ~ .meeple2 {
+  top: 10%;
+  left: 60%;
+}
+.tile.tile52 ~ .meeple3 {
+  top: 60%;
+  left: 0%;
+}
+.tile.tile53 ~ .meeple1 {
+  top: 32%;
+  left: 30%;
+}
+.tile.tile53 ~ .meeple2 {
+  top: 10%;
+  left: 60%;
+}
+.tile.tile53 ~ .meeple3 {
+  top: 60%;
+  left: 0%;
+}
+.tile.tile54 ~ .meeple1 {
+  top: 32%;
+  left: 30%;
+}
+.tile.tile54 ~ .meeple2 {
+  top: 10%;
+  left: 60%;
+}
+.tile.tile54 ~ .meeple3 {
+  top: 60%;
+  left: 0%;
+}
+.tile.tile55 ~ .meeple1 {
+  top: 32%;
+  left: 30%;
+}
+.tile.tile55 ~ .meeple2 {
+  top: 10%;
+  left: 60%;
+}
+.tile.tile55 ~ .meeple3 {
+  top: 60%;
+  left: 0%;
+}
+.tile.tile56 ~ .meeple1 {
+  top: 32%;
+  left: 30%;
+}
+.tile.tile56 ~ .meeple2 {
+  top: 10%;
+  left: 60%;
+}
+.tile.tile56 ~ .meeple3 {
+  top: 60%;
+  left: 0%;
+}
+
+.tile:is(
+    .tile48,
+    .tile49,
+    .tile50,
+    .tile51,
+    .tile52,
+    .tile53,
+    .tile54,
+    .tile55,
+    .tile56
+  ):is(
+    .abstractsonne,
+    .alchemy,
+    .alchemy-v5,
+    .steampunk,
+    .steampunk-v3,
+    .illuminated-manuscript,
+    .stained-glass,
+    .delft-blue,
+    .layered-papercut,
+    .alpine-woodcut,
+    .illuminated-manuscript-v3,
+    .stained-glass-v3,
+    .abstract-christmas,
+    .christmas,
+    .delft-blue-v3,
+    .layered-papercut-v3,
+    .alpine-woodcut-v3
+  )
+  ~ .meeple1 {
+  top: 40%;
+  left: 15%;
+}
+
+/* Cruce */
+.tile.tile57 ~ .meeple1 {
+  top: 32%;
+  left: -5%;
+} /* Road */
+.tile.tile57 ~ .meeple2 {
+  top: 32%;
+  left: 70%;
+} /* Road */
+.tile.tile57 ~ .meeple3 {
+  top: 66%;
+  left: 33%;
+} /* Road */
+.tile.tile57 ~ .meeple4 {
+  top: -5%;
+  left: 30%;
+} /* Field */
+.tile.tile57 ~ .meeple5 {
+  top: 70%;
+  left: -5%;
+} /* Field */
+.tile.tile57 ~ .meeple6 {
+  top: 70%;
+  left: 70%;
+} /* Field */
+.tile.tile58 ~ .meeple1 {
+  top: 32%;
+  left: -5%;
+}
+.tile.tile58 ~ .meeple2 {
+  top: 32%;
+  left: 70%;
+}
+.tile.tile58 ~ .meeple3 {
+  top: 66%;
+  left: 33%;
+}
+.tile.tile58 ~ .meeple4 {
+  top: -5%;
+  left: 30%;
+}
+.tile.tile58 ~ .meeple5 {
+  top: 70%;
+  left: -5%;
+}
+.tile.tile58 ~ .meeple6 {
+  top: 70%;
+  left: 70%;
+}
+.tile.tile59 ~ .meeple1 {
+  top: 32%;
+  left: -5%;
+}
+.tile.tile59 ~ .meeple2 {
+  top: 32%;
+  left: 70%;
+}
+.tile.tile59 ~ .meeple3 {
+  top: 66%;
+  left: 33%;
+}
+.tile.tile59 ~ .meeple4 {
+  top: -5%;
+  left: 30%;
+}
+.tile.tile59 ~ .meeple5 {
+  top: 70%;
+  left: -5%;
+}
+.tile.tile59 ~ .meeple6 {
+  top: 70%;
+  left: 70%;
+}
+.tile.tile60 ~ .meeple1 {
+  top: 32%;
+  left: -5%;
+}
+.tile.tile60 ~ .meeple2 {
+  top: 32%;
+  left: 70%;
+}
+.tile.tile60 ~ .meeple3 {
+  top: 66%;
+  left: 33%;
+}
+.tile.tile60 ~ .meeple4 {
+  top: 0%;
+  left: 30%;
+}
+.tile.tile60 ~ .meeple5 {
+  top: 70%;
+  left: -5%;
+}
+.tile.tile60 ~ .meeple6 {
+  top: 70%;
+  left: 70%;
+}
+
+/* Cuatro caminos */
+.tile.tile61 ~ .meeple1 {
+  top: 32%;
+  left: -5%;
+}
+.tile.tile61 ~ .meeple2 {
+  top: 32%;
+  left: 70%;
+}
+.tile.tile61 ~ .meeple3 {
+  top: 65%;
+  left: 30%;
+}
+.tile.tile61 ~ .meeple4 {
+  top: -5%;
+  left: 30%;
+}
+.tile.tile61 ~ .meeple5 {
+  top: 0%;
+  left: 0%;
+}
+.tile.tile61 ~ .meeple6 {
+  top: 0%;
+  left: 60%;
+}
+.tile.tile61 ~ .meeple7 {
+  top: 65%;
+  left: 60%;
+}
+.tile.tile61 ~ .meeple8 {
+  top: 65%;
+  left: 0%;
+}
+
+/* Monasterio */
+.tile.tile62 ~ .meeple1 {
+  top: 33%;
+  left: 30%;
+}
+.tile.tile62 ~ .meeple2 {
+  top: 0%;
+  left: 60%;
+} /* Farmer */
+.tile.tile63 ~ .meeple1 {
+  top: 33%;
+  left: 30%;
+}
+.tile.tile63 ~ .meeple2 {
+  top: 0%;
+  left: 60%;
+} /* Farmer */
+.tile.tile64 ~ .meeple1 {
+  top: 33%;
+  left: 30%;
+}
+.tile.tile64 ~ .meeple2 {
+  top: 0%;
+  left: 60%;
+} /* Farmer */
+.tile.tile65 ~ .meeple1 {
+  top: 33%;
+  left: 30%;
+}
+.tile.tile65 ~ .meeple2 {
+  top: 0%;
+  left: 60%;
+} /* Farmer */
+
+/* Monasterio con camino */
+.tile.tile66 ~ .meeple1 {
+  top: 35%;
+  left: 35%;
+}
+.tile.tile66 ~ .meeple2 {
+  top: 70%;
+  left: 35%;
+}
+.tile.tile66 ~ .meeple3 {
+  top: 5%;
+  left: 65%;
+}
+.tile.tile67 ~ .meeple1 {
+  top: 35%;
+  left: 35%;
+}
+.tile.tile67 ~ .meeple2 {
+  top: 70%;
+  left: 35%;
+}
+.tile.tile67 ~ .meeple3 {
+  top: 5%;
+  left: 65%;
+}
+
+/* Ciudad gorda */
+.tile.tile68 ~ .meeple1 {
+  top: 33%;
+  left: 33%;
+} /* City */
+
+/* Mazacote */
+.tile.tile69 ~ .meeple1 {
+  top: 15%;
+  left: 33%;
+} /* City */
+.tile.tile69 ~ .meeple2 {
+  top: 66%;
+  left: 33%;
+} /* Field */
+.tile.tile70 ~ .meeple1 {
+  top: 15%;
+  left: 33%;
+}
+.tile.tile70 ~ .meeple2 {
+  top: 66%;
+  left: 33%;
+}
+.tile.tile71 ~ .meeple1 {
+  top: 15%;
+  left: 33%;
+}
+.tile.tile71 ~ .meeple2 {
+  top: 66%;
+  left: 33%;
+}
+.tile.tile72 ~ .meeple1 {
+  top: 15%;
+  left: 33%;
+}
+.tile.tile72 ~ .meeple2 {
+  top: 66%;
+  left: 33%;
+}
+
+.meeple-spot {
+  animation: grow-shrink 2.5s infinite;
+  cursor: pointer;
+  position: absolute;
+
+  filter: grayscale(30%) brightness(1.5);
+  opacity: 50%;
+}
+
+.meeple-spot.farmer {
+  background-position: -100% -100%;
+}
+
+@keyframes grow-shrink {
+  0%,
+  100% {
+    filter: grayscale(30%) brightness(1.5);
+    opacity: 50%;
+  }
+  50% {
+    filter: grayscale(50%) brightness(1);
+    opacity: 60%;
+  }
+}
+
+/*
+http://localhost:5173/#/L2111J22Z1H21J0B1222F2244N3121E31L2J32t0641K0J3211F12b473332642H0C22J2H22r0H4110H1340M32Z1C512174340G52J0E42Z2H33a0F43b0G614053420Q523026232K2420D5310K62c1E54405353196320Q4540B7221H13Z148210M7111A8130J14Z0G4221653b0B912247332A9233K24t048340D7412N23c0RA131Q9320J72a0J92a0M24a1H44Z0H15a0MA2Z0345Z1C941088420J54c0J82b0PA341C8512DB340364a19A420K51H6CA510J42q1/6
+*/

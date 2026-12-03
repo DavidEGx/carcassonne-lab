@@ -1,0 +1,87 @@
+.tablet-install-prompt {
+  align-items: flex-start;
+  background: color-mix(in srgb, var(--panel-bg) 97%, transparent);
+  border: 1px solid var(--strong-border);
+  border-radius: 12px;
+  box-shadow: 0 16px 42px var(--shadow-color);
+  display: flex;
+  gap: 12px;
+  left: 50%;
+  padding: 12px;
+  position: fixed;
+  top: 72px;
+  transform: translateX(-50%);
+  width: min(420px, calc(100vw - 24px));
+  z-index: 80;
+}
+
+.tablet-install-prompt > img {
+  flex: 0 0 42px;
+  filter: drop-shadow(0 4px 8px var(--shadow-color));
+  height: 42px;
+  object-fit: contain;
+  width: 42px;
+}
+
+.tablet-install-copy {
+  min-width: 0;
+  text-align: left;
+}
+
+.tablet-install-copy > strong {
+  display: block;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.tablet-install-copy p {
+  color: var(--muted-text);
+  font-size: 0.76rem;
+  line-height: 1.4;
+  margin: 3px 0 10px;
+}
+
+.tablet-install-actions {
+  display: flex;
+  gap: 7px;
+}
+
+.tablet-install-actions button {
+  font-size: 0.74rem;
+  font-weight: 700;
+  min-height: 32px;
+  padding: 0 12px;
+}
+
+.tablet-install-primary {
+  background: var(--main-button-color);
+  border-color: color-mix(in srgb, var(--main-button-color) 70%, #000);
+  color: var(--selection-text);
+}
+
+.tablet-install-primary:hover {
+  background: color-mix(in srgb, var(--main-button-color) 88%, #fff);
+  border-color: var(--main-button-color);
+}
+
+.tablet-install-dismiss {
+  background: transparent;
+  border-color: transparent;
+  color: var(--muted-text);
+}
+
+@media (min-width: 769px) and (max-width: 1200px) and (orientation: landscape),
+  (min-width: 769px) and (max-width: 1200px) and (pointer: fine),
+  (min-width: 901px) and (max-width: 1200px) {
+  .tablet-install-prompt {
+    top: 55px;
+  }
+}
+
+@media (max-width: 768px),
+  (max-width: 900px) and (orientation: portrait) and (pointer: coarse) {
+  .tablet-install-prompt {
+    top: calc(var(--mobile-top-bar-height) + env(safe-area-inset-top) + 10px);
+  }
+}

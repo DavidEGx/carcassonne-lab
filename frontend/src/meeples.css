@@ -1,0 +1,447 @@
+.meeple.blue,
+.meeple-preview.blue,
+.player.blue,
+.score-balance-meeples.blue {
+  --meeple-carved-wood-image: url("./assets/meeples/carved-wood/blue.webp?no-inline");
+  --meeple-carved-wood-farmer-image: url("./assets/meeples/carved-wood/blue-farmer.webp?no-inline");
+  --meeple-turned-pawn-image: url("./assets/meeples/turned-pawn/blue.webp?no-inline");
+  --meeple-turned-pawn-farmer-image: url("./assets/meeples/turned-pawn/blue-farmer.webp?no-inline");
+  --meeple-fat-pawn-image: url("./assets/meeples/fat-pawn/blue.webp?no-inline");
+  --meeple-fat-pawn-farmer-image: url("./assets/meeples/fat-pawn/blue-farmer.webp?no-inline");
+  --meeple-abstractsonne-image: url("./assets/meeples/abstractsonne/blue.webp?no-inline");
+  --meeple-abstractsonne-farmer-image: url("./assets/meeples/abstractsonne/blue-farmer.webp?no-inline");
+  --meeple-classic-image: url("./assets/meeples/classic/blue.webp?no-inline");
+  --meeple-classic-farmer-image: url("./assets/meeples/classic/blue-farmer.webp?no-inline");
+  --meeple-classic-stocky-image: url("./assets/meeples/classic-stocky/blue.webp?no-inline");
+  --meeple-classic-stocky-farmer-image: url("./assets/meeples/classic-stocky/blue-farmer.webp?no-inline");
+  --meeple-outline-color: #ffe451;
+}
+
+.meeple.green,
+.meeple-preview.green,
+.player.green,
+.score-balance-meeples.green {
+  --meeple-carved-wood-image: url("./assets/meeples/carved-wood/green.webp?no-inline");
+  --meeple-carved-wood-farmer-image: url("./assets/meeples/carved-wood/green-farmer.webp?no-inline");
+  --meeple-turned-pawn-image: url("./assets/meeples/turned-pawn/green.webp?no-inline");
+  --meeple-turned-pawn-farmer-image: url("./assets/meeples/turned-pawn/green-farmer.webp?no-inline");
+  --meeple-fat-pawn-image: url("./assets/meeples/fat-pawn/green.webp?no-inline");
+  --meeple-fat-pawn-farmer-image: url("./assets/meeples/fat-pawn/green-farmer.webp?no-inline");
+  --meeple-abstractsonne-image: url("./assets/meeples/abstractsonne/green.webp?no-inline");
+  --meeple-abstractsonne-farmer-image: url("./assets/meeples/abstractsonne/green-farmer.webp?no-inline");
+  --meeple-classic-image: url("./assets/meeples/classic/green.webp?no-inline");
+  --meeple-classic-farmer-image: url("./assets/meeples/classic/green-farmer.webp?no-inline");
+  --meeple-classic-stocky-image: url("./assets/meeples/classic-stocky/green.webp?no-inline");
+  --meeple-classic-stocky-farmer-image: url("./assets/meeples/classic-stocky/green-farmer.webp?no-inline");
+  --meeple-outline-color: #ff3d4d;
+}
+
+.meeple.black,
+.meeple-preview.black,
+.player.black,
+.score-balance-meeples.black {
+  --meeple-carved-wood-image: url("./assets/meeples/carved-wood/black.webp?no-inline");
+  --meeple-carved-wood-farmer-image: url("./assets/meeples/carved-wood/black-farmer.webp?no-inline");
+  --meeple-turned-pawn-image: url("./assets/meeples/turned-pawn/black.webp?no-inline");
+  --meeple-turned-pawn-farmer-image: url("./assets/meeples/turned-pawn/black-farmer.webp?no-inline");
+  --meeple-fat-pawn-image: url("./assets/meeples/fat-pawn/black.webp?no-inline");
+  --meeple-fat-pawn-farmer-image: url("./assets/meeples/fat-pawn/black-farmer.webp?no-inline");
+  --meeple-abstractsonne-image: url("./assets/meeples/abstractsonne/black.webp?no-inline");
+  --meeple-abstractsonne-farmer-image: url("./assets/meeples/abstractsonne/black-farmer.webp?no-inline");
+  --meeple-classic-image: url("./assets/meeples/classic/black.webp?no-inline");
+  --meeple-classic-farmer-image: url("./assets/meeples/classic/black-farmer.webp?no-inline");
+  --meeple-classic-stocky-image: url("./assets/meeples/classic-stocky/black.webp?no-inline");
+  --meeple-classic-stocky-farmer-image: url("./assets/meeples/classic-stocky/black-farmer.webp?no-inline");
+  --meeple-outline-color: white;
+}
+
+.meeple.red,
+.meeple-preview.red,
+.player.red,
+.score-balance-meeples.red {
+  --meeple-carved-wood-image: url("./assets/meeples/carved-wood/red.webp?no-inline");
+  --meeple-carved-wood-farmer-image: url("./assets/meeples/carved-wood/red-farmer.webp?no-inline");
+  --meeple-turned-pawn-image: url("./assets/meeples/turned-pawn/red.webp?no-inline");
+  --meeple-turned-pawn-farmer-image: url("./assets/meeples/turned-pawn/red-farmer.webp?no-inline");
+  --meeple-fat-pawn-image: url("./assets/meeples/fat-pawn/red.webp?no-inline");
+  --meeple-fat-pawn-farmer-image: url("./assets/meeples/fat-pawn/red-farmer.webp?no-inline");
+  --meeple-abstractsonne-image: url("./assets/meeples/abstractsonne/red.webp?no-inline");
+  --meeple-abstractsonne-farmer-image: url("./assets/meeples/abstractsonne/red-farmer.webp?no-inline");
+  --meeple-classic-image: url("./assets/meeples/classic/red.webp?no-inline");
+  --meeple-classic-farmer-image: url("./assets/meeples/classic/red-farmer.webp?no-inline");
+  --meeple-classic-stocky-image: url("./assets/meeples/classic-stocky/red.webp?no-inline");
+  --meeple-classic-stocky-farmer-image: url("./assets/meeples/classic-stocky/red-farmer.webp?no-inline");
+  --meeple-outline-color: #78ff3d;
+}
+
+.meeple.yellow,
+.meeple-preview.yellow,
+.player.yellow,
+.score-balance-meeples.yellow {
+  --meeple-carved-wood-image: url("./assets/meeples/carved-wood/yellow.webp?no-inline");
+  --meeple-carved-wood-farmer-image: url("./assets/meeples/carved-wood/yellow-farmer.webp?no-inline");
+  --meeple-turned-pawn-image: url("./assets/meeples/turned-pawn/yellow.webp?no-inline");
+  --meeple-turned-pawn-farmer-image: url("./assets/meeples/turned-pawn/yellow-farmer.webp?no-inline");
+  --meeple-fat-pawn-image: url("./assets/meeples/fat-pawn/yellow.webp?no-inline");
+  --meeple-fat-pawn-farmer-image: url("./assets/meeples/fat-pawn/yellow-farmer.webp?no-inline");
+  --meeple-abstractsonne-image: url("./assets/meeples/abstractsonne/yellow.webp?no-inline");
+  --meeple-abstractsonne-farmer-image: url("./assets/meeples/abstractsonne/yellow-farmer.webp?no-inline");
+  --meeple-classic-image: url("./assets/meeples/classic/yellow.webp?no-inline");
+  --meeple-classic-farmer-image: url("./assets/meeples/classic/yellow-farmer.webp?no-inline");
+  --meeple-classic-stocky-image: url("./assets/meeples/classic-stocky/yellow.webp?no-inline");
+  --meeple-classic-stocky-farmer-image: url("./assets/meeples/classic-stocky/yellow-farmer.webp?no-inline");
+  --meeple-outline-color: #467bff;
+}
+
+.meeple-family-carved-wood :is(.meeple, .meeple-preview, .score-balance-meeple) {
+  --meeple-wooden-image: var(--meeple-carved-wood-image);
+  --meeple-wooden-farmer-image: var(--meeple-carved-wood-farmer-image);
+}
+
+.meeple-family-turned-pawn :is(.meeple, .meeple-preview, .score-balance-meeple) {
+  --meeple-wooden-image: var(--meeple-turned-pawn-image);
+  --meeple-wooden-farmer-image: var(--meeple-turned-pawn-farmer-image);
+}
+
+.meeple-family-fat-pawn :is(.meeple, .meeple-preview, .score-balance-meeple) {
+  --meeple-wooden-image: var(--meeple-fat-pawn-image);
+  --meeple-wooden-farmer-image: var(--meeple-fat-pawn-farmer-image);
+}
+
+.meeple-family-abstractsonne :is(.meeple, .meeple-preview, .score-balance-meeple) {
+  --meeple-wooden-image: var(--meeple-abstractsonne-image);
+  --meeple-wooden-farmer-image: var(--meeple-abstractsonne-farmer-image);
+}
+
+.meeple-family-classic :is(.meeple, .meeple-preview, .score-balance-meeple) {
+  --meeple-wooden-image: var(--meeple-classic-image);
+  --meeple-wooden-farmer-image: var(--meeple-classic-farmer-image);
+}
+
+.meeple-family-classic-stocky :is(.meeple, .meeple-preview, .score-balance-meeple) {
+  --meeple-wooden-image: var(--meeple-classic-stocky-image);
+  --meeple-wooden-farmer-image: var(--meeple-classic-stocky-farmer-image);
+}
+
+.meeple-style-wooden :is(.meeple, .meeple-preview, .score-balance-meeple) {
+  --meeple-sprite: var(--meeple-wooden-image);
+  background-image: var(--meeple-sprite);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  scale: calc(
+    1.4 * var(--meeple-size-multiplier, 1) * var(--meeple-pose-multiplier, 1)
+  );
+}
+
+:is(.meeple-family-turned-pawn, .meeple-family-fat-pawn)
+  :is(.meeple, .meeple-preview, .score-balance-meeple):not(.farmer) {
+  --meeple-pose-multiplier: 1.1;
+}
+
+.meeple-style-wooden :is(.meeple, .meeple-preview).farmer {
+  --meeple-sprite: var(--meeple-wooden-farmer-image);
+}
+
+.meeple-family-abstractsonne :is(.meeple, .meeple-preview).farmer {
+  rotate: 45deg;
+}
+
+.meeple-finish-outlined :is(.meeple, .meeple-preview, .score-balance-meeple) {
+  --meeple-outline-color: white;
+}
+
+:is(.meeple-finish-outlined, .meeple-finish-contrast)
+  :is(.meeple, .meeple-preview, .score-balance-meeple) {
+  filter: drop-shadow(1px 0 0 var(--meeple-outline-color))
+    drop-shadow(-1px 0 0 var(--meeple-outline-color))
+    drop-shadow(0 1px 0 var(--meeple-outline-color))
+    drop-shadow(0 -1px 0 var(--meeple-outline-color));
+}
+
+.meeple-size-large {
+  --meeple-size-multiplier: 1.2;
+}
+
+.meeple-outfit {
+  inset: 0;
+  mask: var(--meeple-sprite) center / contain no-repeat;
+  pointer-events: none;
+  position: absolute;
+  --shirt-start: 43%;
+  --shirt-end: 64%;
+  --outfit-waist-gap: 3%;
+  --shorts-end: 82%;
+
+  background:
+    var(--outfit-badge, linear-gradient(transparent, transparent)),
+    linear-gradient(
+      var(--outfit-direction, 180deg),
+      transparent var(--shirt-start),
+      var(--shirt-light, #fff) var(--shirt-start),
+      var(--shirt-shade, #dedfe4) var(--shirt-end),
+      transparent var(--shirt-end)
+        calc(var(--shirt-end) + var(--outfit-waist-gap)),
+      var(--shorts-light, #f9faff)
+        calc(var(--shirt-end) + var(--outfit-waist-gap)),
+      var(--shorts-shade, #cfd2da) var(--shorts-end),
+      transparent var(--shorts-end)
+    );
+}
+
+.meeple-outfit[data-outfit="es"] {
+  --shirt-light: #ee1639;
+  --shirt-shade: #be0928;
+  --shorts-light: #123253;
+  --shorts-shade: #071d35;
+  --outfit-waist-gap: 0%;
+  --outfit-badge: radial-gradient(
+    ellipse 4% 5% at var(--outfit-badge-position, 58% 51%),
+    #f6be42 65%,
+    transparent 100%
+  );
+}
+
+.meeple-outfit[data-outfit="es"]::before {
+  background: #102742;
+  clip-path: var(--outfit-collar-trim, inset(100%));
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+
+.farmer > .meeple-outfit {
+  --outfit-direction: 225deg;
+  --shirt-start: 39%;
+  --shirt-end: 54%;
+  --shorts-end: 70%;
+}
+
+.meeple-family-abstractsonne .meeple-outfit {
+  --shirt-start: 35%;
+  --shirt-end: 65%;
+  --outfit-waist-gap: 0%;
+  --shorts-end: 79%;
+  --outfit-badge-position: 61% 54%;
+  --outfit-collar-trim: polygon(0 0, 100% 0, 100% 54%, 50% 41%, 0 54%);
+
+  clip-path: polygon(0 51%, 50% 38%, 100% 51%, 100% 100%, 0 100%);
+}
+
+.meeple-family-abstractsonne .farmer > .meeple-outfit {
+  --outfit-direction: 180deg;
+  --shirt-end: 62%;
+  --outfit-badge-position: 61% 52%;
+  --outfit-collar-trim: polygon(0 0, 100% 0, 100% 43%, 50% 47%, 0 43%);
+
+  clip-path: polygon(0 40%, 50% 44%, 100% 40%, 100% 100%, 0 100%);
+}
+
+:is(.meeple-family-turned-pawn, .meeple-family-fat-pawn) .meeple-outfit {
+  --shirt-start: 43%;
+  --shirt-end: 65%;
+  --outfit-waist-gap: 0%;
+  --shorts-end: 80%;
+  --outfit-badge-position: 57% 55%;
+  --outfit-collar-trim: polygon(0 0, 100% 0, 100% 48%, 50% 52%, 0 48%);
+
+  clip-path: polygon(0 45%, 50% 49%, 100% 45%, 100% 100%, 0 100%);
+}
+
+.meeple-family-fat-pawn .meeple-outfit {
+  --shirt-start: 46%;
+  --shirt-end: 67%;
+  --outfit-badge-position: 58% 60%;
+  --outfit-collar-trim: polygon(0 0, 100% 0, 100% 53%, 50% 57%, 0 53%);
+
+  clip-path: polygon(0 50%, 50% 54%, 100% 50%, 100% 100%, 0 100%);
+}
+
+:is(.meeple-family-turned-pawn, .meeple-family-fat-pawn)
+  .farmer
+  > .meeple-outfit {
+  --shirt-start: 43%;
+  --shirt-end: 60%;
+  --shorts-end: 73%;
+  --outfit-badge-position: 54% 54%;
+  --outfit-collar-trim: polygon(14% 0, 100% 86%, 100% 90%, 10% 0);
+
+  clip-path: none;
+}
+
+.meeple-family-fat-pawn .farmer > .meeple-outfit {
+  --outfit-direction: 222deg;
+  --shirt-start: 46%;
+  --shirt-end: 61%;
+  --shorts-end: 75%;
+  --outfit-badge-position: 55% 56%;
+  --outfit-collar-trim: polygon(3% 0, 100% 87%, 100% 91%, 0 1%, 0 0);
+}
+
+:is(.meeple-family-classic, .meeple-family-classic-stocky) .meeple-outfit {
+  --shirt-start: 24%;
+  --outfit-collar-trim: polygon(
+    0 0,
+    100% 0,
+    100% 52%,
+    84% 45%,
+    76% 38%,
+    66% 33%,
+    65% 37%,
+    60% 42%,
+    50% 46%,
+    39% 42%,
+    34% 37%,
+    33% 33%,
+    24% 38%,
+    16% 45%,
+    0 52%
+  );
+  --outfit-waist-gap: 0%;
+
+  /* Leave the head and the ends of the arms in the player color. */
+  clip-path: polygon(
+    16% 24%,
+    33% 24%,
+    34% 34%,
+    39% 39%,
+    50% 43%,
+    60% 39%,
+    64% 34%,
+    65% 24%,
+    84% 24%,
+    77% 63%,
+    100% 63%,
+    100% 100%,
+    0 100%,
+    0 63%,
+    23% 63%
+  );
+}
+
+:is(.meeple-family-classic, .meeple-family-classic-stocky)
+  .farmer
+  > .meeple-outfit {
+  --outfit-direction: 210deg;
+  --outfit-collar-trim: polygon(
+    0 0,
+    100% 0,
+    100% 64%,
+    85% 53%,
+    82% 45%,
+    78% 41%,
+    71% 42%,
+    62% 38%,
+    55% 32%,
+    51% 26%,
+    43% 27%,
+    33% 30%,
+    0 36%
+  );
+  --outfit-badge-position: 64% 46%;
+  --shirt-start: 22%;
+  --shorts-end: 69%;
+
+  clip-path: polygon(
+    39% 0,
+    51% 0,
+    51% 22%,
+    55% 28%,
+    62% 34%,
+    71% 38%,
+    78% 37%,
+    85% 39%,
+    75% 63%,
+    100% 67%,
+    100% 100%,
+    0 100%,
+    0 46%,
+    25% 43%,
+    39% 24%
+  );
+}
+
+.meeple-family-carved-wood .meeple-outfit {
+  --shirt-start: 34%;
+  --outfit-collar-trim: polygon(
+    0 0,
+    100% 0,
+    100% 57%,
+    83% 51%,
+    77% 45%,
+    72% 42%,
+    71% 46%,
+    69% 48%,
+    63% 55%,
+    51% 59%,
+    40% 55%,
+    33% 47%,
+    32% 42%,
+    26% 45%,
+    20% 50%,
+    0 57%
+  );
+  --outfit-badge-position: 62% 56%;
+  --shirt-end: 65%;
+  --outfit-waist-gap: 0%;
+  --shorts-end: 77%;
+
+  clip-path: polygon(
+    20% 34%,
+    32% 34%,
+    33% 44%,
+    40% 52%,
+    51% 56%,
+    63% 52%,
+    69% 45%,
+    71% 34%,
+    83% 34%,
+    79% 66%,
+    100% 66%,
+    100% 100%,
+    0 100%,
+    0 66%,
+    23% 66%
+  );
+}
+
+.meeple-family-carved-wood .farmer > .meeple-outfit {
+  --outfit-direction: 212deg;
+  --outfit-collar-trim: polygon(
+    0 0,
+    100% 0,
+    100% 70%,
+    82% 58%,
+    76% 52%,
+    72% 48%,
+    67% 49%,
+    62% 46%,
+    55% 41%,
+    52% 36%,
+    41% 32%,
+    33% 30%,
+    0 31%
+  );
+  --outfit-badge-position: 65% 52%;
+  --shirt-start: 22%;
+  --shirt-end: 60%;
+  --shorts-end: 70%;
+
+  clip-path: polygon(
+    34% 0,
+    34% 26%,
+    52% 0,
+    52% 32%,
+    55% 37%,
+    62% 42%,
+    67% 45%,
+    73% 44%,
+    88% 50%,
+    66% 71%,
+    100% 75%,
+    100% 100%,
+    0 100%,
+    0 49%,
+    29% 44%
+  );
+}

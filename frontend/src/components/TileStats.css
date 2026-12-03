@@ -1,0 +1,269 @@
+.tile-timeline--stats {
+  cursor: default;
+  overflow: hidden;
+}
+
+.tile-stats {
+  color: var(--main-text-color);
+  min-width: 0;
+  width: 100%;
+  pointer-events: auto;
+}
+
+.tile-stats-scroll {
+  max-height: min(330px, 45dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.tile-stats table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  font-size: 0.75rem;
+}
+
+.tile-stats th,
+.tile-stats td {
+  padding: 5px 6px;
+  border-bottom: 1px solid var(--border-color);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.tile-stats th:first-child {
+  width: 52%;
+  text-align: left;
+}
+
+.tile-stats thead th {
+  background: var(--panel-bg);
+  color: var(--muted-text);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  font-size: 0.65rem;
+}
+
+.tile-stats-player {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.tile-stats-player i {
+  border: 1px solid var(--strong-border);
+  border-radius: 50%;
+  flex: 0 0 8px;
+  height: 8px;
+}
+
+.tile-stats-player > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.controls .tile-stats-group {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  justify-content: space-between;
+  min-height: 30px;
+  padding: 0;
+  text-align: left;
+  width: 100%;
+  font: inherit;
+  font-weight: 600;
+  touch-action: manipulation;
+}
+
+.controls .tile-stats-group:hover,
+.controls .tile-stats-group:focus-visible {
+  background: var(--subtle-bg);
+  color: var(--main-link-color);
+}
+
+.tile-stats-group-label,
+.tile-stats-preview,
+.tile-stats-type {
+  align-items: center;
+  display: inline-flex;
+  gap: 5px;
+}
+
+.tile-stats-preview {
+  color: var(--muted-text);
+}
+
+.tile-stats-art {
+  background-repeat: no-repeat;
+  border-radius: 2px;
+  display: inline-block;
+  flex: 0 0 24px;
+  height: 24px;
+  width: 24px;
+}
+
+.tile-stats-type .tile-stats-art {
+  flex-basis: 32px;
+  height: 32px;
+  width: 32px;
+}
+
+.tile-stats-details {
+  background: var(--subtle-bg);
+  color: var(--muted-text);
+}
+
+.tile-stats-type {
+  padding-left: 12px;
+  font-size: 0.65rem;
+}
+
+.tile-stats tfoot {
+  font-weight: 700;
+}
+
+.tile-luck-meter {
+  border-radius: 5px;
+  height: 22px;
+  margin: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.tile-luck-meter::after {
+  background: linear-gradient(
+    to bottom,
+    var(--strong-border) 0 3px,
+    transparent 3px calc(100% - 3px),
+    var(--strong-border) calc(100% - 3px) 100%
+  );
+  content: "";
+  height: 100%;
+  left: 50%;
+  position: absolute;
+  top: 0;
+  width: 1px;
+}
+
+.tile-luck-meter > span {
+  height: 100%;
+  opacity: 0.3;
+  position: absolute;
+  top: 0;
+  transition:
+    left 180ms ease,
+    width 180ms ease;
+}
+
+.tile-luck-difference {
+  color: var(--main-text-color);
+  font-size: 0.7rem;
+  left: 50%;
+  line-height: 1;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  z-index: 1;
+}
+
+.tile-luck-player-meter::after {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile-luck-meter > span {
+    transition: none;
+  }
+}
+
+.tile-stats-sr-only {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+/* Do not rotate the table icon along with the drawer chevrons. */
+.tile-timeline-view-button .material-symbols-outlined {
+  transform: none;
+}
+
+@media (pointer: coarse) {
+  .controls .tile-timeline-toggle {
+    height: 44px;
+    min-width: 44px;
+  }
+
+  .controls .tile-stats-group {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 768px),
+  (max-width: 900px) and (orientation: portrait) and (pointer: coarse) {
+  .mobile-move-history.has-views {
+    flex-direction: column;
+    height: 126px;
+  }
+
+  .mobile-move-history-handle.has-views.is-open {
+    bottom: calc(53px + env(safe-area-inset-bottom) + 126px - 6px);
+  }
+
+  .mobile-move-history.has-views.is-stats {
+    height: min(390px, 55dvh);
+  }
+
+  .mobile-move-history-handle.has-views.is-open.is-stats {
+    bottom: calc(53px + env(safe-area-inset-bottom) + min(390px, 55dvh) - 6px);
+  }
+
+  .mobile-history-views {
+    display: flex;
+    flex: 0 0 44px;
+    justify-content: center;
+  }
+
+  .controls .mobile-history-views button {
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    color: var(--muted-text);
+    font-size: 0.75rem;
+    min-height: 44px;
+    padding: 0 16px;
+  }
+
+  .controls .mobile-history-views button[aria-pressed="true"] {
+    border-bottom-color: var(--main-link-color);
+    color: var(--main-link-color);
+  }
+
+  .mobile-move-history > .tile-stats {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .mobile-move-history .tile-stats-scroll {
+    flex: 1;
+    max-height: none;
+  }
+}

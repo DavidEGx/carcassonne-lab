@@ -115,6 +115,7 @@ function PlaceHolder({
   return (
     <div
       data-placeholder-name={placeholder.name}
+      data-cell={`${col},${row}`}
       data-label-rotation={-boardRotation}
       className={`placeholder${reviewHelp.highlight_dead_placeholders && fittingTileCount === 0 ? " dead-space" : ""}`}
       style={style}

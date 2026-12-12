@@ -18,7 +18,7 @@ type FetchEvent = {
 };
 
 type MessageEvent = {
-  data: { type: string };
+  data: { type: string; webgpu?: boolean };
   waitUntil: (work: Promise<void>) => void;
 };
 
@@ -81,10 +81,10 @@ function startWorker({
     return respondWith.mock.calls[0][0];
   }
 
-  function warmCache() {
+  function warmCache(webgpu = false) {
     const waitUntil = vi.fn<MessageEvent["waitUntil"]>();
     listeners.get("message")!({
-      data: { type: "CACHE_OPTIONAL_ASSETS" },
+      data: { type: "CACHE_OPTIONAL_ASSETS", webgpu },
       waitUntil,
     });
     return waitUntil.mock.calls[0][0];
@@ -216,4 +216,40 @@ test("leaves the standalone About document out of optional cache warmup", async 
 
   expect(network).toHaveBeenCalledWith("/icons/icon-maskable-512.png");
   expect(network).not.toHaveBeenCalledWith(`/${about}`);
+});
+
+test("downloads AI files last and serves them offline after warmup", async () => {
+  const network = vi.fn(
+    async (request: string | WorkerRequest) =>
+      new Response(requestUrl(request)),
+  );
+  const worker = startWorker({ network });
+  await worker.warmCache();
+  expect(
+    network.mock.calls.some(([request]) =>
+      requestUrl(request).includes("/webgpu/"),
+    ),
+  ).toBe(false);
+  await worker.warmCache(true);
+  const urls = network.mock.calls.map(([request]) => requestUrl(request));
+  const ai = urls.filter((url) => url.startsWith(origin + "/ai/"));
+  expect(ai).toContain(origin + "/ai/worker.mjs");
+  for (const file of [
+    "webgpu/model.onnx",
+    "webgpu/model.json",
+    "webgpu/ort.webgpu.bundle.min.mjs",
+    "webgpu/ort-wasm-simd-threaded.asyncify.wasm",
+    "lite.onnx",
+    "lite.json",
+    "ccarcassonne_core.wasm",
+    "ort-wasm-simd-threaded.wasm",
+  ]) {
+    expect(ai.some((url) => url.endsWith("/" + file))).toBe(true);
+  }
+  expect(urls.slice(-ai.length)).toEqual(ai);
+  network.mockRejectedValue(new TypeError("Offline"));
+  for (const url of ai) {
+    expect(await (await worker.request(new Request(url))).text()).toBe(url);
+  }
+  expect(network).toHaveBeenCalledTimes(urls.length);
 });

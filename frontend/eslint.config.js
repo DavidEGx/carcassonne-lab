@@ -18,7 +18,7 @@ const browserGlobals = {
 
 export default [
   {
-    ignores: ["dist/**", "node_modules/**"],
+    ignores: ["dist/**", "node_modules/**", "public/ai/a71d2ab-ort1.31.1/**"],
   },
   js.configs.recommended,
   {

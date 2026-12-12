@@ -136,6 +136,20 @@ function TilesPanel() {
       </div>
       <form className="review-options">
         <h2>Board overlays</h2>
+        <div title="Suggest a tile placement and meeple for two-player review using Sharakussonne Lite on this device.">
+          <input
+            id="aiAssistant"
+            type="checkbox"
+            checked={reviewHelp.ai_assistant}
+            onChange={() =>
+              setReviewHelp((prev) => ({
+                ...prev,
+                ai_assistant: !prev.ai_assistant,
+              }))
+            }
+          />
+          <label htmlFor="aiAssistant">AI Assistant</label>
+        </div>
         <div
           className="desktop-drawing-option"
           title="Show or hide drawing tools. Keyboard shortcuts 1–4 remain available when hidden."

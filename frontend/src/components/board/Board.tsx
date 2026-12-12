@@ -1,4 +1,5 @@
-import { useContext, useEffect, useRef } from "react";
+import { waitForPageReady } from "../../offlineCache";
+import { lazy, Suspense, useContext, useEffect, useRef } from "react";
 import { meepleStyleClassName } from "../../meepleStyle";
 import { useGameDocument, useGameUi } from "../../state/GameContext";
 import { SettingsContext } from "../../state/SettingsContext";
@@ -26,6 +27,22 @@ import DrawingOverlay from "./DrawingOverlay";
 import { createBoardWheelHandler } from "../gameShortcuts";
 import useMoveSound from "../../hooks/useMoveSound";
 
+const AiAssistant = lazy(async () => {
+  await waitForPageReady();
+  try {
+    return await import("./AiAssistant");
+  } catch {
+    // The device may have gone offline before optional caching finished.
+    return {
+      default: () => (
+        <span className="ai-status" role="status">
+          AI unavailable
+        </span>
+      ),
+    };
+  }
+});
+
 function Board({
   boardRotation,
   onBoardTap,
@@ -33,6 +50,7 @@ function Board({
   boardRotation: number;
   onBoardTap: () => boolean;
 }) {
+  const { reviewHelp } = useContext(HelpContext);
   const boardRef = useRef<HTMLElement>(null);
   const zoomableAreaRef = useRef<HTMLDivElement>(null);
   const panzoomRef = useRef<BoardPanzoom | null>(null);
@@ -279,6 +297,7 @@ function Board({
     return false;
   };
   const handleBoardClickCapture = (event: React.MouseEvent) => {
+    if ((event.target as Element).closest(".ai-confirm")) return;
     if (performance.now() < suppressClicksUntilRef.current) {
       event.preventDefault();
       event.stopPropagation();
@@ -324,6 +343,11 @@ function Board({
         >
           <Tiles boardRotation={boardRotation}></Tiles>
           <MeepleLayer />
+          {reviewHelp.ai_assistant && (
+            <Suspense fallback={null}>
+              <AiAssistant board={boardRef} />
+            </Suspense>
+          )}
           <DrawingOverlay />
         </div>
       </div>

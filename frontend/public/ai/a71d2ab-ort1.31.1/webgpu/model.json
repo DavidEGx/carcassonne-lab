@@ -1,0 +1,24 @@
+{
+ "name": "e12-h384-060000",
+ "file": "model.onnx",
+ "bytes": 28920424,
+ "sha256": "d2f050a83c28eb265fab42f618908238dabc8fc6249208e8019d59416bb0c618",
+ "observation_version": 1,
+ "observation_fingerprint": "17b91db71a60a30e",
+ "model": {
+  "hidden_dim": 384,
+  "layers": 8,
+  "heads": 8
+ },
+ "search": {
+  "leafBatch": 8,
+  "cPuct": 0.25,
+  "fpuReduction": 0.2,
+  "vlPenalty": 1.0,
+  "pwC": 1.0,
+  "pwAlpha": 0.5,
+  "symMode": "search",
+  "rootExpandAll": true,
+  "tokenMultiple": 32
+ }
+}

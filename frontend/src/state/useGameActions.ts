@@ -2,6 +2,7 @@ import { useCallback } from "react";
 import { useLocation, type NavigateOptions } from "react-router";
 import useMyNavigate from "../hooks/useMyNavigate";
 import useMoveSound from "../hooks/useMoveSound";
+import { replayGame } from "../model/GameReplay";
 import { formatGamePath } from "../model/GameCodec";
 import { EncodedMovement, GameDocument } from "../model/GameDocument";
 import { forkAtMeeplePlacement } from "../model/GameDocumentEdits";
@@ -118,89 +119,104 @@ export function useGameActions() {
     [selectedTile, setIsEditingPlacement, setSelectedTile],
   );
 
-  const confirmTilePlacement = useCallback(() => {
-    if (!selectedTile) return false;
-    if (selectedTile.col === null) return false;
-    if (selectedTile.row === null) return false;
+  // A manual placement pauses for the meeple choice. An AI suggestion
+  // includes that choice (zero means skip) and commits one complete turn.
+  const commitPlacement = useCallback(
+    (
+      params: { tile: Tile; col: number; row: number; rotation: number },
+      meeplePosition?: number,
+    ) => {
+      if (pos % MOVEMENT_PARTS !== 0) return false;
+      if (!game.board.canPlaceTile(params)) return false;
 
-    const params = {
-      tile: selectedTile.tile,
-      rotation: selectedTile.rotation ?? 0,
-      col: selectedTile.col,
-      row: selectedTile.row,
-    };
-
-    if (!game.board.canPlaceTile(params)) return false;
-
-    const movement: EncodedMovement = {
-      col: params.col,
-      row: params.row,
-      rotation: params.rotation,
-      meeplePosition: 0,
-    };
-    const movementCountAtPosition = Math.floor(pos / MOVEMENT_PARTS);
-    const movements = [
-      ...document.movements.slice(0, movementCountAtPosition),
-      movement,
-    ];
-    const discardPositions = document.discardPositions.filter(
-      (discardPosition) => discardPosition <= movementCountAtPosition,
-    );
-    const { stack, usesManualTile } = stackForSelectedTile(
-      document,
-      game,
-      selectedTile.tile,
-    );
-
-    const nextDocument = {
-      ...document,
-      position: pos + 1,
-      stack,
-      movements,
-      discardPositions,
-    };
-    const beforeSnapshot = reviewSnapshot(
-      document,
-      game.players,
-      lastPositionScores,
-    );
-    const mutationKind = usesManualTile ? "manual-tile" : "stack-tile";
-    const continuesUnsavedReview = !shouldPersistReviewMutation({
-      hasWorkspace: currentWorkspace !== null,
-      isFrontierContinuation: pos === lastPosition,
-      mutationKind,
-    });
-    if (!continuesUnsavedReview) {
-      recordMutation(
-        beforeSnapshot,
-        reviewSnapshot(nextDocument, game.players),
-        movementCountAtPosition + 1,
-        mutationKind,
+      const movement: EncodedMovement = {
+        col: params.col,
+        row: params.row,
+        rotation: params.rotation,
+        meeplePosition: meeplePosition ?? 0,
+      };
+      const movementCountAtPosition = Math.floor(pos / MOVEMENT_PARTS);
+      const movements = [
+        ...document.movements.slice(0, movementCountAtPosition),
+        movement,
+      ];
+      const discardPositions = document.discardPositions.filter(
+        (discardPosition) => discardPosition <= movementCountAtPosition,
       );
-    }
-    playMoveSound();
-    navigate(pathFor(nextDocument), {
-      state: {
-        reviewMutation: true,
-        continuesUnsavedReview,
-        previousRecentGameKey: continuesUnsavedReview
-          ? beforeSnapshot.gameKey
-          : undefined,
-      },
-    });
-    return true;
-  }, [
-    document,
-    currentWorkspace,
-    game,
-    lastPosition,
-    lastPositionScores,
-    navigate,
-    playMoveSound,
-    pos,
-    recordMutation,
-    selectedTile,
-  ]);
+      const { stack, usesManualTile } = stackForSelectedTile(
+        document,
+        game,
+        params.tile,
+      );
+
+      const nextDocument = {
+        ...document,
+        position: pos + (meeplePosition === undefined ? 1 : MOVEMENT_PARTS),
+        stack,
+        movements,
+        discardPositions,
+      };
+      if (meeplePosition !== undefined) {
+        if (meeplePosition !== 0) {
+          const preview = replayGame({
+            ...nextDocument,
+            position: pos + 1,
+          }).game;
+          if (!(meeplePosition in preview.availableMeepleSpots)) return false;
+        }
+        setIsEditingPlacement(false);
+      }
+      const beforeSnapshot = reviewSnapshot(
+        document,
+        game.players,
+        lastPositionScores,
+      );
+      const mutationKind = usesManualTile ? "manual-tile" : "stack-tile";
+      const continuesUnsavedReview = !shouldPersistReviewMutation({
+        hasWorkspace: currentWorkspace !== null,
+        isFrontierContinuation: pos === lastPosition,
+        mutationKind,
+      });
+      if (!continuesUnsavedReview) {
+        recordMutation(
+          beforeSnapshot,
+          reviewSnapshot(nextDocument, game.players),
+          movementCountAtPosition + 1,
+          mutationKind,
+        );
+      }
+      playMoveSound();
+      navigate(pathFor(nextDocument), {
+        state: {
+          reviewMutation: true,
+          continuesUnsavedReview,
+          previousRecentGameKey: continuesUnsavedReview
+            ? beforeSnapshot.gameKey
+            : undefined,
+        },
+      });
+      return true;
+    },
+    [
+      document,
+      currentWorkspace,
+      game,
+      lastPosition,
+      lastPositionScores,
+      navigate,
+      playMoveSound,
+      pos,
+      recordMutation,
+      setIsEditingPlacement,
+    ],
+  );
+
+  const confirmTilePlacement = useCallback(() => {
+    if (!selectedTile || selectedTile.col === null || selectedTile.row === null)
+      return false;
+    const { tile, col, row, rotation } = selectedTile;
+    return commitPlacement({ tile, col, row, rotation: rotation ?? 0 });
+  }, [commitPlacement, selectedTile]);
 
   const cancelTilePlacement = useCallback(() => {
     if (pos % MOVEMENT_PARTS === 1) {
@@ -401,6 +417,7 @@ export function useGameActions() {
   return {
     advance,
     cancelTilePlacement,
+    commitPlacement,
     confirmTilePlacement,
     discardTile,
     goBack,

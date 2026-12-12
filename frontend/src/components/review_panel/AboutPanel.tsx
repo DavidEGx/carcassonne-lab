@@ -142,6 +142,37 @@ function AboutPanel({ onClose }: { onClose: () => void }) {
             </article>
 
             <article>
+              <h3>AI Assistant</h3>
+              <p>
+                Thanks to Satou (satou-aaaaa) for publishing the models and
+                browser integration through Carcassonne Research. The assistant
+                uses kuboyoo’s Sharakussonne and Sharakussonne Lite models and
+                ccarcassonne engine (GPLv3), with Microsoft’s ONNX Runtime Web
+                (MIT).
+              </p>
+              <div className="about-credit-meta">
+                <ExternalLink href="https://github.com/satou-aaaaa/carcassonne-research">
+                  Carcassonne Research
+                </ExternalLink>
+                <ExternalLink href="https://github.com/kuboyoo/ccarcassonne">
+                  ccarcassonne
+                </ExternalLink>
+                <ExternalLink href="https://github.com/microsoft/onnxruntime">
+                  ONNX Runtime Web
+                </ExternalLink>
+                <ExternalLink href="/ai/SOURCES.txt">
+                  AI sources and notices
+                </ExternalLink>
+                <ExternalLink href="/ai/a71d2ab-ort1.31.1/GPL-3.0.txt">
+                  GPLv3
+                </ExternalLink>
+                <ExternalLink href="/ai/a71d2ab-ort1.31.1/ORT-LICENSE.txt">
+                  MIT license
+                </ExternalLink>
+              </div>
+            </article>
+
+            <article>
               <h3>Abstractssonne</h3>
               <p>
                 Tile design by Melvin Quaresma and Héctor Madrona, with

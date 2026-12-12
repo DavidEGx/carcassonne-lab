@@ -1,6 +1,25 @@
 THIRD-PARTY ASSET CREDITS AND LICENSE NOTICES
 =============================================
 
+AI Assistant
+------------
+Satou (satou-aaaaa) published the models and browser integration through
+Carcassonne Research at https://github.com/satou-aaaaa/carcassonne-research
+
+Sharakussonne, Sharakussonne Lite and the ccarcassonne engine
+Copyright kuboyoo. GNU General Public License version 3.
+https://github.com/kuboyoo/ccarcassonne
+/ai/a71d2ab-ort1.31.1/GPL-3.0.txt
+
+ONNX Runtime Web
+Copyright Microsoft Corporation. MIT license.
+https://github.com/microsoft/onnxruntime
+/ai/a71d2ab-ort1.31.1/ORT-LICENSE.txt
+/ai/a71d2ab-ort1.31.1/ThirdPartyNotices.txt
+
+Model distribution, corresponding engine source and build scripts:
+/ai/SOURCES.txt
+
 Abstractssonne tile artwork
 ---------------------------
 Design by Melvin Quaresma and Héctor Madrona, with refinements by Iwan Bel.

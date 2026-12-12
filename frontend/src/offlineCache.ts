@@ -29,3 +29,30 @@ export function waitForVisibleAssetsReady() {
     });
   });
 }
+
+function waitForWindowLoad() {
+  if (document.readyState === "complete") {
+    return Promise.resolve();
+  }
+
+  return new Promise<void>((resolve) => {
+    window.addEventListener("load", () => resolve(), { once: true });
+  });
+}
+
+export function waitForPageReady() {
+  return Promise.all([waitForWindowLoad(), waitForVisibleAssetsReady()]);
+}
+
+// Probe only after page readiness. A browser can expose the API without
+// having an adapter, in which case the GPU-only download is wasted.
+let webGpuAvailable: Promise<boolean> | undefined;
+export function canRunFullModel() {
+  return (webGpuAvailable ??= (async () => {
+    try {
+      return Boolean(await navigator.gpu?.requestAdapter());
+    } catch {
+      return false;
+    }
+  })());
+}

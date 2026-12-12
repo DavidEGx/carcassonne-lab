@@ -13,8 +13,9 @@ import GameFactory from "./model/GameFactory.js";
 import { getGame } from "./api/catalogApi";
 import { getCatalogGamePath } from "./api/catalogGamePath";
 import {
+  canRunFullModel,
   CACHE_OPTIONAL_ASSETS_MESSAGE,
-  waitForVisibleAssetsReady,
+  waitForPageReady,
 } from "./offlineCache";
 import ReviewWorkspaceProvider from "./state/ReviewWorkspaceContext";
 import { newGamePlayerSearch } from "./model/guestPlayers";
@@ -87,7 +88,6 @@ function NewGameRedirect() {
   );
 }
 
-const visibleAssetsReady = waitForVisibleAssetsReady();
 const rootElement = document.getElementById("root");
 if (rootElement) {
   ReactDOM.createRoot(rootElement).render(
@@ -95,16 +95,6 @@ if (rootElement) {
       <RouterProvider router={router} />
     </React.StrictMode>,
   );
-}
-
-function waitForWindowLoad() {
-  if (document.readyState === "complete") {
-    return Promise.resolve();
-  }
-
-  return new Promise<void>((resolve) => {
-    window.addEventListener("load", () => resolve(), { once: true });
-  });
 }
 
 async function waitForCurrentServiceWorker(
@@ -155,12 +145,14 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
     });
     const [registration] = await Promise.all([
       registrationPromise,
-      waitForWindowLoad(),
-      visibleAssetsReady,
+      waitForPageReady(),
     ]);
     const worker = await waitForCurrentServiceWorker(registration);
     if (worker) {
-      worker.postMessage({ type: CACHE_OPTIONAL_ASSETS_MESSAGE });
+      worker.postMessage({
+        type: CACHE_OPTIONAL_ASSETS_MESSAGE,
+        webgpu: await canRunFullModel(),
+      });
     }
   })();
 }

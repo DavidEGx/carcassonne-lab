@@ -2,6 +2,7 @@ import { createContext, useEffect, useState } from "react";
 import { isMobileViewport } from "../responsive";
 
 export type HelpContextArgs = {
+  ai_assistant: boolean;
   drawing_tools: boolean;
   last_played_borders: boolean;
   tile_count: boolean;
@@ -21,6 +22,7 @@ type HelpContextType = {
 };
 
 const defaultReviewHelp: HelpContextArgs = {
+  ai_assistant: true,
   drawing_tools: false,
   last_played_borders: true,
   tile_count: true,

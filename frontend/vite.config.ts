@@ -75,6 +75,8 @@ function collectCriticalCacheUrls(bundle: ServiceWorkerBundle) {
 }
 
 function optionalCachePriority(url: string) {
+  if (url.includes("/webgpu/")) return 5;
+  if (url.startsWith("/ai/")) return 4;
   if (url.includes("/tiles_")) return 0;
   if (url.endsWith(".woff2")) return 1;
   if (url.startsWith("/icons/")) return 3;
@@ -110,7 +112,12 @@ export function createServiceWorker(bundle: ServiceWorkerBundle) {
   ];
   const reusableCacheUrls = emittedFiles
     .map(([fileName]) => `/${fileName}`)
-    .filter((url) => url.startsWith("/assets/"));
+    .filter((url) => url.startsWith("/assets/"))
+    .concat(
+      PUBLIC_ASSET_URLS.filter((url) =>
+        url.startsWith("/ai/a71d2ab-ort1.31.1/"),
+      ),
+    );
   const criticalUrls = collectCriticalCacheUrls(bundle);
   const criticalCacheUrls = allCacheUrls.filter((url) => criticalUrls.has(url));
   const optionalCacheUrls = allCacheUrls
@@ -216,13 +223,14 @@ function fetchAndCache(request) {
   return fetchPromise;
 }
 
-async function cacheOptionalAssets() {
+async function cacheOptionalAssets(webgpu) {
   const cache = await caches.open(CACHE_NAME);
   let nextIndex = 0;
 
   async function cacheNextAssets() {
     while (nextIndex < OPTIONAL_CACHE_URLS.length) {
       const url = OPTIONAL_CACHE_URLS[nextIndex++];
+      if (!webgpu && url.includes("/webgpu/")) continue;
       try {
         if (!(await cache.match(url))) {
           await fetchAndCache(url);
@@ -237,9 +245,9 @@ async function cacheOptionalAssets() {
   await Promise.all(Array.from({ length: workerCount }, cacheNextAssets));
 }
 
-function cacheOptionalAssetsOnce() {
+function cacheOptionalAssetsOnce(webgpu) {
   if (!optionalCachePromise) {
-    optionalCachePromise = cacheOptionalAssets().finally(() => {
+    optionalCachePromise = cacheOptionalAssets(webgpu).finally(() => {
       optionalCachePromise = undefined;
     });
   }
@@ -248,7 +256,7 @@ function cacheOptionalAssetsOnce() {
 
 self.addEventListener("message", (event) => {
   if (event.data?.type !== OPTIONAL_CACHE_MESSAGE) return;
-  event.waitUntil(cacheOptionalAssetsOnce());
+  event.waitUntil(cacheOptionalAssetsOnce(event.data.webgpu));
 });
 
 async function cacheFirst(request) {

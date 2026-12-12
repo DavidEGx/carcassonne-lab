@@ -4,3 +4,4 @@ dist
 build
 tmp
 backend/data/
+frontend/public/ai/a71d2ab-ort1.31.1/

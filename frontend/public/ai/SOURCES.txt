@@ -1,0 +1,25 @@
+Carcassonne Lab review assistant (2026-12-12)
+https://github.com/DavidEGx/carcassonne-lab
+Lab's adapter and worker are GPLv3. The worker replaces the upstream site's
+game bridge, loader and scheduling. Lite runs on the CPU and the full model uses WebGPU.
+
+a71d2ab-ort1.31.1/ contains unmodified third-party files. Change the
+directory version when replacing them so offline caches are invalidated.
+
+Sharakussonne Lite (lite.onnx, lite.json) and Sharakussonne (webgpu/model.onnx,
+webgpu/model.json) and ccarcassonne (ccarcassonne.mjs,
+ccarcassonne_core.mjs and ccarcassonne_core.wasm), copyright kuboyoo, GPLv3.
+See a71d2ab-ort1.31.1/GPL-3.0.txt. Distributed without warranty.
+Model and browser distribution:
+https://github.com/satou-aaaaa/carcassonne-research/tree/a71d2ab37e10a74809b54a72514b7485ffaaf059/docs/deep
+License and build provenance:
+https://github.com/satou-aaaaa/carcassonne-research/blob/a71d2ab37e10a74809b54a72514b7485ffaaf059/docs/PLAY_DEEP.md
+Corresponding engine source and build scripts:
+https://github.com/kuboyoo/ccarcassonne/tree/ef878e5c9e522a57be396140c0654fe4e960f1f1
+
+ONNX Runtime Web, copyright Microsoft Corporation, MIT.
+ort.wasm.bundle.min.mjs, ort-wasm-simd-threaded.wasm, webgpu/ort.webgpu.bundle.min.mjs
+and webgpu/ort-wasm-simd-threaded.asyncify.wasm are from the
+dist directory of npm package onnxruntime-web@1.31.1.
+See a71d2ab-ort1.31.1/ORT-LICENSE.txt and ThirdPartyNotices.txt.
+https://github.com/microsoft/onnxruntime/tree/v1.31.1
